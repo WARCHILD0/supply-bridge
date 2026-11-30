@@ -90,3 +90,7 @@
 ## 2026-11-30 13:11
 
 - Added two coordinated brand-story image assets for the landing experience and clarified that offer funds remain in simulated escrow until the recipient confirms the transfer label.
+
+## 2026-11-30 13:14
+
+- Added the Supply Bridge wordmark to printable transfer handoff labels, alongside the label type and existing package, route, value, and signature fields.

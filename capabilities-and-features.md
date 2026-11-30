@@ -63,3 +63,5 @@
 - Seamless fulfilment — implemented. Stock can be added directly from an unavailable offer and the user returns to that offer. Inventory surfaces matching network needs with one-step offer actions. Simulated escrow uses a saved-card presentation and a delivery-proof receipt screen.
 
 - 2026-11-30 - Brand-story assets — implemented. Privacy-safe dispatch and receipt photography is available for landing-page storytelling without introducing user data or operational dependencies.
+
+- 2026-11-30 - Branded transfer labels — implemented. Printed labels display the Supply Bridge logo and transfer type while preserving the scannable label code and handoff record.

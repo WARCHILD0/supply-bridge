@@ -113,7 +113,11 @@ export function RoutingLabel({ label }: { label: LabelData | null }) {
   if (!label) return null;
   return (
     <div className="labelprint">
-      <h2>Supply Bridge · {label.type}</h2>
+      <header className="labelprint-brand">
+        <img src="/brand/supplybridge-logo.png" alt="Supply Bridge" />
+        <span>{label.type}</span>
+      </header>
+      <h2>Transfer handoff label</h2>
       <p>
         <code>{label.code}</code>
       </p>

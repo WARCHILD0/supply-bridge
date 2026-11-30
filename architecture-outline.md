@@ -53,3 +53,5 @@ Authentication and organization authorization are enforced server-side. Password
 - App context now carries a pending fulfilment request between Requests and Inventory. Inventory pre-fills the requested product and returns to the offer once stock is saved. Payment and receipt simulation remains state-only and is enforced server-side by escrow status and scanned label code.
 
 - Two static, privacy-safe brand-story image assets now live under public/brand-stories for use by the landing-page presentation layer; the receipt proof image remains isolated under public/proof for the transfer workflow.
+
+- Printable transfer labels now reuse the shared static brand asset from public/brand so operational paperwork retains a consistent identity without adding a network dependency.
