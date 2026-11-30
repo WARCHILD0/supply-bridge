@@ -14,7 +14,7 @@ Live medicine distribution, payments, delivery logistics, license verification, 
 - `next.config.ts` rewrites `/api/*` to the local FastAPI service.
 - `app.py` composes `auth.py` and domain routers. `schemas.py` validates input. `db.py` owns database initialization and transaction helpers.
 - `routes/` separates network reads, inventory, requests, transfers, and supplier orders.
-- `src/lib/supply-assistant.ts` provides local parsing and an optional Firebase AI Logic adapter. Both return draft fields only.
+- `src/lib/supply-assistant.ts` provides local parsing and a Firebase AI Logic adapter. Both return draft fields only. Firebase is active in the configured local app and protected by App Check.
 
 ## Data flow
 
@@ -26,7 +26,7 @@ SQLite at `supply-bridge.db` is created on startup. Inventory is scoped to organ
 
 ## Jobs, integrations, and adapters
 
-No workers. The app computes network matches from current database records. Firebase AI Logic is an optional browser integration for structured drafting, protected by Firebase App Check when configured. Barcode-style product code entry works through keyboard input. Hackathon starter data import is pending.
+No workers. The app computes network matches from current database records. Firebase AI Logic is a browser integration for structured drafting, protected by Firebase App Check. The production reCAPTCHA key permits the Firebase Hosting domain; localhost testing uses a separately registered debug token. Barcode-style product code entry works through keyboard input. Hackathon starter data import is pending.
 
 ## Security considerations
 

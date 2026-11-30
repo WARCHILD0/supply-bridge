@@ -38,3 +38,7 @@
 - Confirmed Firebase AI Logic App Check enforcement in the Firebase console and saved public web app configuration in ignored local environment settings.
 - App Check web registration remains pending because Google Cloud Fraud Defense did not finish loading the reCAPTCHA Enterprise key page. No live Gemini draft has been tested.
 - Reduced Next.js build worker concurrency to one after page generation exhausted available memory during verification.
+
+## 2026-11-30 11:32
+
+- Enabled reCAPTCHA Enterprise, registered the score-based web key with Firebase App Check, and registered a localhost debug token. Verified live Firebase AI request and stock drafts in the Next.js portal; changed draft handling to leave unknown prices blank and require an explicit product selection.

@@ -44,11 +44,14 @@ export function Field({
 }
 
 export function ProductOptions({ products }: { products: Product[] }) {
-  return products.map((product) => (
-    <option value={product.id} key={product.id}>
-      {product.name} · {product.unit}
-    </option>
-  ));
+  return <>
+    <option value="" disabled>Choose a product</option>
+    {products.map((product) => (
+      <option value={product.id} key={product.id}>
+        {product.name} · {product.unit}
+      </option>
+    ))}
+  </>;
 }
 
 export function Status({ value }: { value: string }) {

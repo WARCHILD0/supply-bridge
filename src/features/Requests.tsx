@@ -15,7 +15,7 @@ export function Requests() {
   const { data, organizationId, run } = useApp();
   const [offer, setOffer] = useState<Need | null>(null);
   const [order, setOrder] = useState<Need | null>(null);
-  const [productId, setProductId] = useState(data.products[0]?.id || 0);
+  const [productId, setProductId] = useState<number | "">("");
   const [quantity, setQuantity] = useState("");
   const [neededBy, setNeededBy] = useState("");
   const own = data.requests.filter(
@@ -41,9 +41,9 @@ export function Requests() {
   );
 
   function applyDraft(draft: SupplyDraft) {
-    if (draft.productId) setProductId(draft.productId);
-    if (draft.quantity) setQuantity(String(draft.quantity));
-    if (draft.neededBy) setNeededBy(draft.neededBy);
+    setProductId(draft.productId ?? "");
+    setQuantity(draft.quantity === null ? "" : String(draft.quantity));
+    setNeededBy(draft.neededBy);
   }
 
   async function requestItem(event: FormEvent<HTMLFormElement>) {
@@ -59,6 +59,7 @@ export function Requests() {
       })
     ) {
       form.reset();
+      setProductId("");
       setQuantity("");
       setNeededBy("");
     }
@@ -106,7 +107,7 @@ export function Requests() {
           <SupplyDescription mode="request" products={data.products} onDraft={applyDraft} />
           <form className="fields" onSubmit={requestItem}>
             <Field label="Item">
-              <select name="product_id" value={productId} onChange={event => setProductId(Number(event.target.value))}>
+              <select name="product_id" required value={productId} onChange={event => setProductId(event.target.value ? Number(event.target.value) : "")}>
                 <ProductOptions products={data.products} />
               </select>
             </Field>

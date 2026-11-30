@@ -2,7 +2,7 @@
 
 ## Current behavior
 
-The request and inventory forms accept plain-language descriptions. Until Firebase configuration and App Check registration are complete, a local parser fills recognizable catalog items, quantities, ISO dates, and stock batch codes. It is labeled as local parsing. The user reviews editable fields and submits explicitly. No model or parser can publish a request or reserve stock by itself.
+The request and inventory forms accept plain-language descriptions. The local development app now uses Firebase AI Logic to fill reviewed drafts. If Firebase configuration is absent, a labeled local parser fills recognizable catalog items, quantities, ISO dates, and stock batch codes. The user reviews editable fields and submits explicitly. No model or parser can publish a request or reserve stock by itself.
 
 When the five required `NEXT_PUBLIC_FIREBASE_*` values in `.env.example` are supplied, the browser uses Firebase AI Logic to generate a structured draft. It sends the user's description and the current public product catalog. Returned product codes are accepted only when they match an existing catalog code. Quantity and dates are validated again before they populate the form. FastAPI applies its existing contract and organization authorization on submission.
 
@@ -15,9 +15,9 @@ When the five required `NEXT_PUBLIC_FIREBASE_*` values in `.env.example` are sup
 5. For local development, the app enables App Check debug mode. Register the debug token shown in the browser console in Firebase App Check before using AI Logic.
 6. For deployment, use a production App Check attestation provider and review model quotas, billing, and usage monitoring.
 
-The `supplybridge-56123` Firebase web app is registered and its public web configuration is stored locally in ignored `.env.local`. Gemini Developer API and Firebase AI Logic were enabled on the Spark plan on 2026-11-30. Firebase AI Logic enforcement is active, but App Check still reports the web app as unregistered because a reCAPTCHA Enterprise score-based site key has not been created and entered. The UI therefore continues to use its local parser. Live model inference has not been tested. Firebase does not replace the Python API, its authentication, or stock reservation transactions.
+The `supplybridge-56123` Firebase web app is registered and its public web configuration is stored locally in ignored `.env.local`. Gemini Developer API, reCAPTCHA Enterprise API, and Firebase AI Logic were enabled on 2026-11-30. A score-based Web key restricted to `supplybridge-56123.web.app` is registered in Firebase App Check, and the current localhost browser's debug token is registered there. App Check enforcement remains active. Live request and stock drafts were verified in the portal. Firebase does not replace the Python API, its authentication, or stock reservation transactions.
 
-The remaining console step is to create a score-based Web key in Google Cloud Fraud Defense for the eventual production domain (do not allow `localhost`), then register that key in Firebase Security > App Check > Apps for `supplybridge`. Enter the public site key in ignored `.env.local`, restart Next.js, and register the browser's App Check debug token for local testing. The Google Cloud key page did not finish loading in Brave during setup, so no key was created. Do not disable App Check enforcement to work around this.
+The production domain must be added to the score-based Web key if deployment uses a domain other than `supplybridge-56123.web.app`. Do not add `localhost` to the production key. Each new development browser needs its own App Check debug token registered before live AI requests work. Keep debug tokens out of source control and revoke unused ones. Review usage, quotas, and billing before a public deployment.
 
 ## Next AI capabilities
 

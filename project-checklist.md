@@ -2,6 +2,8 @@
 
 ## Completed
 
+- [x] Register a local App Check debug token and test live structured output from the portal.
+- [x] Create a score-based Web key in Google Cloud Fraud Defense and register the web app in Firebase App Check.
 - [x] Build a local stock, request, transfer, supplier order, label, and history flow.
 - [x] Label demo inventory and participants as illustrative.
 - [x] Verify a full facility transfer and supplier order through the API.
@@ -28,11 +30,10 @@
 - [ ] Import and analyze the hackathon Health data for contextual findings.
 - [ ] Validate stock categories, transfer rules, and workflow with a hospital pharmacist.
 - [ ] Obtain real batch-level inventory for an evidence-based pilot.
-- [ ] Create a score-based Web key in Google Cloud Fraud Defense and register the web app in Firebase App Check.
-- [ ] Register a local App Check debug token and test live structured output from the portal.
 
 ## Recommended Improvements
 
+- [ ] Confirm the deployment domain is allowed by the App Check site key before publishing.
 - [ ] Add live organization verification, finer-grained roles, rate limits, and audit retention.
 - [ ] Add cancellations, returns, rejection, recall handling, and discrepancy resolution.
 - [ ] Connect licensed suppliers and inventory systems with auditable API adapters.

@@ -13,7 +13,7 @@ import {
 
 export function Inventory({ print }: { print: (label: LabelData) => void }) {
   const { data, organizationId, run } = useApp();
-  const [productId, setProductId] = useState(data.products[0]?.id || 0);
+  const [productId, setProductId] = useState<number | "">("");
   const [quantity, setQuantity] = useState("");
   const [batch, setBatch] = useState("");
   const [expiry, setExpiry] = useState("");
@@ -36,6 +36,7 @@ export function Inventory({ print }: { print: (label: LabelData) => void }) {
     });
     if (saved) {
       form.reset();
+      setProductId("");
       setQuantity("");
       setBatch("");
       setExpiry("");
@@ -44,18 +45,18 @@ export function Inventory({ print }: { print: (label: LabelData) => void }) {
   }
 
   function applyDraft(draft: SupplyDraft) {
-    if (draft.productId) setProductId(draft.productId);
-    if (draft.quantity) setQuantity(String(draft.quantity));
-    if (draft.batch) setBatch(draft.batch);
-    if (draft.expiry) setExpiry(draft.expiry);
-    if (draft.unitPrice !== null) setUnitPrice(String(draft.unitPrice));
+    setProductId(draft.productId ?? "");
+    setQuantity(draft.quantity === null ? "" : String(draft.quantity));
+    setBatch(draft.batch);
+    setExpiry(draft.expiry);
+    setUnitPrice(draft.unitPrice === null ? "" : String(draft.unitPrice));
   }
 
   function scan(value: string) {
     const product = data.products.find(
       (item) => item.code.toLowerCase() === value.trim().toLowerCase(),
     );
-    if (product) setProductId(product.id);
+    setProductId(product?.id ?? "");
   }
 
   return (
@@ -77,8 +78,9 @@ export function Inventory({ print }: { print: (label: LabelData) => void }) {
             </Field>
             <Field label="Product">
               <select
+                required
                 value={productId}
-                onChange={(event) => setProductId(Number(event.target.value))}
+                onChange={(event) => setProductId(event.target.value ? Number(event.target.value) : "")}
               >
                 <ProductOptions products={data.products} />
               </select>
