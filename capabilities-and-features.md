@@ -15,7 +15,7 @@
 
 ## Network sourcing
 
-- **Plain-language request drafts** — Turns a description into editable catalog item, quantity, and date fields. Status: implemented. Local parsing works now; live Firebase AI Logic awaits project configuration and App Check registration.
+- **Plain-language request drafts** — Turns a description into editable catalog item, quantity, and date fields. Status: implemented. Local parsing works now; Firebase AI Logic is enabled but live inference awaits App Check web registration.
 - **Plain-language stock drafts** — Fills editable item, quantity, batch, and expiry fields. Status: implemented. It cannot verify physical stock or infer a price not stated.
 - **Shared requests** — Facilities post item, quantity, and need-by date. Status: implemented. Matching holders see requests in-app.
 - **Stock offers and reservation** — Holders can offer matching stock and reserve a quantity. Status: implemented. Expiry and available quantity are checked.
@@ -39,3 +39,4 @@
 - 2026-11-29 18:12 — Rebuilt the interface with React and TypeScript and retained the transfer, order, label, and history flows.
 - 2026-11-30 09:47 — Migrated the interface to Next.js, added two-step onboarding and authenticated organization workspaces, and removed the Vite entry points.
 - 2026-11-30 — Added reviewed plain-language drafts and an optional Firebase AI Logic adapter for request and stock forms.
+- 2026-11-30 — Registered the Firebase web app, enabled Gemini Developer API and App Check enforcement, and stored web configuration locally. Live inference awaits a reCAPTCHA Enterprise site key.

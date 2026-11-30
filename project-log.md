@@ -31,3 +31,10 @@
 - Added a Firebase AI Logic adapter using structured output and App Check when configured. Model output is constrained to known catalog codes and validated before entering a form.
 - Documented Firebase setup and deployment limits in `integration-notes.md` and `.env.example`. No Firebase project is connected yet.
 - Extended browser smoke coverage to verify request and stock draft filling.
+
+## 2026-11-30 10:56
+
+- Registered the `supplybridge-56123` Firebase web app and enabled Gemini Developer API on the no-cost Spark plan.
+- Confirmed Firebase AI Logic App Check enforcement in the Firebase console and saved public web app configuration in ignored local environment settings.
+- App Check web registration remains pending because Google Cloud Fraud Defense did not finish loading the reCAPTCHA Enterprise key page. No live Gemini draft has been tested.
+- Reduced Next.js build worker concurrency to one after page generation exhausted available memory during verification.

@@ -16,6 +16,8 @@
 - [x] Build a focused landing page and a guided portal dashboard.
 - [x] Validate landing, onboarding, portal, sign-out, sign-in, and mobile portal in a browser.
 - [x] Add reviewed plain-language drafts for requests and stock listings with an optional Firebase AI Logic adapter.
+- [x] Register the Firebase web app and enable Gemini Developer API with App Check enforcement on the Spark plan.
+- [x] Save the public Firebase web configuration in ignored local environment settings.
 
 ## In Progress
 
@@ -26,7 +28,8 @@
 - [ ] Import and analyze the hackathon Health data for contextual findings.
 - [ ] Validate stock categories, transfer rules, and workflow with a hospital pharmacist.
 - [ ] Obtain real batch-level inventory for an evidence-based pilot.
-- [ ] Connect a Firebase project, register App Check, and test live structured output.
+- [ ] Create a score-based Web key in Google Cloud Fraud Defense and register the web app in Firebase App Check.
+- [ ] Register a local App Check debug token and test live structured output from the portal.
 
 ## Recommended Improvements
 
