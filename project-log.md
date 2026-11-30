@@ -150,3 +150,7 @@
 ## 2026-11-30 14:24
 
 - Strengthened public-header interaction affordance with a segmented About/FAQ control, an outlined Sign in button, and a filled Join the network primary action.
+
+## 2026-11-30 14:28
+
+- Created a 50-second captions-first Supply Bridge demo video covering the problem, visible need, matched stock, branded transfer label, simulated escrow, receipt confirmation, and impact. Added editable Remotion source plus a lightweight raster export pipeline for constrained environments.

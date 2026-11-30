@@ -2,6 +2,7 @@
 
 ## Completed
 
+- [x] Create a compact captions-first Supply Bridge demo video and editable source.
 - [x] Make public navigation and account actions visibly clickable.
 - [x] Compact the contact page and remove redundant contact sections.
 - [x] Add a working contact form that stores validated enquiries for later review.

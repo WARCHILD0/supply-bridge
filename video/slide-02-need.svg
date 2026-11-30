@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#fffef8"/>
+  <rect x="68" y="60" width="1144" height="600" rx="32" fill="#f8ffd0" stroke="#d8d6e7" stroke-width="2"/>
+  <text x="116" y="128" font-family="Arial" font-size="18" font-weight="700" letter-spacing="4" fill="#5c5a70">OPEN NETWORK NEED</text>
+  <text x="116" y="196" font-family="Georgia" font-size="54" fill="#272541">Lakeside Test Clinic needs help.</text>
+  <rect x="116" y="245" width="1048" height="242" rx="22" fill="#fffef8"/>
+  <rect x="150" y="286" width="70" height="70" rx="18" fill="#9ce1ff"/>
+  <text x="171" y="332" font-family="Arial" font-size="35" fill="#272541">+</text>
+  <text x="250" y="312" font-family="Arial" font-size="32" font-weight="700" fill="#272541">Paracetamol 500 mg</text>
+  <text x="250" y="353" font-family="Arial" font-size="22" fill="#5c5a70">20 packs needed · by 15 December</text>
+  <rect x="877" y="388" width="237" height="58" rx="16" fill="#272541"/>
+  <text x="920" y="425" font-family="Arial" font-size="20" font-weight="700" fill="#fffef8">Fulfil request</text>
+  <text x="116" y="568" font-family="Arial" font-size="25" fill="#5c5a70">A need becomes visible to nearby verified facilities.</text>
+</svg>

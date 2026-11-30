@@ -91,3 +91,5 @@
 - Contact page presentation — refined: the submission form is now the immediate focus with a shorter layout, followed only by workspace support and working hours.
 
 - Public navigation — refined: primary informational links and account actions now use distinct button treatments with clear hover and keyboard-focus feedback.
+
+- 2026-11-30 - Demo video — implemented. A 50-second, 854×480 H.264 demo communicates the problem, solution, fulfilment journey, escrow handoff, and confirmed receipt in a 0.84 MB upload-ready file.
