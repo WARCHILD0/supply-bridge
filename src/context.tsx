@@ -1,0 +1,18 @@
+import { createContext, useContext } from "react";
+import type { NetworkState } from "./types";
+
+export interface AppServices {
+  data: NetworkState;
+  organizationId: number;
+  refresh: () => Promise<void>;
+  run: (path: string, body: object) => Promise<boolean>;
+  notify: (message: string, error?: boolean) => void;
+}
+
+export const AppContext = createContext<AppServices | null>(null);
+
+export function useApp(): AppServices {
+  const value = useContext(AppContext);
+  if (!value) throw new Error("App context is unavailable");
+  return value;
+}

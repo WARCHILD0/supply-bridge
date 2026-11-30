@@ -1,0 +1,147 @@
+import { useState, type FormEvent } from "react";
+import { useApp } from "../context";
+import {
+  currency,
+  Empty,
+  Field,
+  Heading,
+  ProductOptions,
+  type LabelData,
+} from "../components";
+
+export function Inventory({ print }: { print: (label: LabelData) => void }) {
+  const { data, organizationId, run } = useApp();
+  const [productId, setProductId] = useState(data.products[0]?.id || 0);
+  const mine = data.inventory.filter(
+    (stock) => stock.organization_id === organizationId,
+  );
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const values = new FormData(form);
+    const saved = await run("/inventory", {
+      organization_id: organizationId,
+      product_id: productId,
+      batch: String(values.get("batch") || "").trim(),
+      quantity: Number(values.get("quantity")),
+      expiry: values.get("expiry") || null,
+      unit_price: Number(values.get("unit_price")),
+    });
+    if (saved) form.reset();
+  }
+
+  function scan(value: string) {
+    const product = data.products.find(
+      (item) => item.code.toLowerCase() === value.trim().toLowerCase(),
+    );
+    if (product) setProductId(product.id);
+  }
+
+  return (
+    <>
+      <Heading
+        title="My inventory"
+        description="List available stock using its product code or product name."
+      />
+      <div className="grid">
+        <section className="panel">
+          <h3>Add stock</h3>
+          <form className="fields" onSubmit={submit}>
+            <Field label="Scan or enter product code">
+              <input
+                placeholder="e.g. SUP-MASK-50"
+                onChange={(event) => scan(event.target.value)}
+              />
+            </Field>
+            <Field label="Product">
+              <select
+                value={productId}
+                onChange={(event) => setProductId(Number(event.target.value))}
+              >
+                <ProductOptions products={data.products} />
+              </select>
+            </Field>
+            <Field label="Batch / lot">
+              <input
+                name="batch"
+                required
+                maxLength={80}
+                placeholder="Printed on package"
+              />
+            </Field>
+            <Field label="Quantity">
+              <input name="quantity" type="number" min="1" required />
+            </Field>
+            <Field label="Expiry date">
+              <input name="expiry" type="date" />
+            </Field>
+            <Field label="Unit transfer price (₦)">
+              <input
+                name="unit_price"
+                type="number"
+                min="0"
+                step="0.01"
+                required
+              />
+            </Field>
+            <div className="form-actions">
+              <button className="button dark">List available stock</button>
+            </div>
+          </form>
+        </section>
+        <section className="panel">
+          <h3>Available from your facility</h3>
+          {mine.length ? (
+            mine.map((stock) => (
+              <div className="record" key={stock.id}>
+                <div className="record-head">
+                  <div>
+                    <h3>{stock.product_name}</h3>
+                    <div className="muted">
+                      {stock.label_code} · Batch {stock.batch}
+                    </div>
+                  </div>
+                  <span
+                    className={`pill ${stock.category === "Medicine" ? "amber" : "green"}`}
+                  >
+                    {stock.category}
+                  </span>
+                </div>
+                <div className="details">
+                  <span>
+                    {stock.quantity - stock.reserved} {stock.unit} available
+                  </span>
+                  <span>
+                    {currency(stock.unit_price)} / {stock.unit}
+                  </span>
+                  <span>Expiry {stock.expiry || "N/A"}</span>
+                </div>
+                <div className="actions">
+                  <button
+                    className="button secondary small"
+                    onClick={() =>
+                      print({
+                        type: "Stock",
+                        code: stock.label_code,
+                        product: stock.product_name,
+                        batch: stock.batch,
+                        quantity: `${stock.quantity} ${stock.unit}`,
+                        from: stock.organization_name,
+                        to: "Inventory listing",
+                      })
+                    }
+                  >
+                    Print label
+                  </button>
+                </div>
+              </div>
+            ))
+          ) : (
+            <Empty>No stock listed yet.</Empty>
+          )}
+        </section>
+      </div>
+    </>
+  );
+}

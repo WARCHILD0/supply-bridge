@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.db
+browser-check.png
+node_modules/
+dist/
+/AGENTS.md

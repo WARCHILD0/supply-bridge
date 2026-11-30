@@ -1,0 +1,128 @@
+import type { ReactNode } from "react";
+import type { Need, Product } from "./types";
+
+export const currency = (amount: number) =>
+  new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN" }).format(
+    amount,
+  );
+export const displayDate = (value: string) => new Date(value).toLocaleString();
+
+export function Heading({
+  title,
+  description,
+}: {
+  title: string;
+  description: string;
+}) {
+  return (
+    <div className="heading">
+      <div>
+        <h2>{title}</h2>
+        <p>{description}</p>
+      </div>
+    </div>
+  );
+}
+
+export function Empty({ children }: { children: ReactNode }) {
+  return <div className="empty">{children}</div>;
+}
+
+export function Field({
+  label,
+  children,
+}: {
+  label: string;
+  children: ReactNode;
+}) {
+  return (
+    <label className="field">
+      <span>{label}</span>
+      {children}
+    </label>
+  );
+}
+
+export function ProductOptions({ products }: { products: Product[] }) {
+  return products.map((product) => (
+    <option value={product.id} key={product.id}>
+      {product.name} · {product.unit}
+    </option>
+  ));
+}
+
+export function Status({ value }: { value: string }) {
+  return (
+    <span
+      className={`pill ${value === "fulfilled" || value === "received" ? "green" : "amber"}`}
+    >
+      {value}
+    </span>
+  );
+}
+
+export function RequestCard({
+  request,
+  action,
+}: {
+  request: Need;
+  action?: ReactNode;
+}) {
+  return (
+    <div className="record">
+      <div className="record-head">
+        <div>
+          <h3>{request.product_name}</h3>
+          <div className="muted">
+            Request #{request.id} · {request.organization_name}
+          </div>
+        </div>
+        <Status value={request.status} />
+      </div>
+      <div className="details">
+        <span>
+          {request.available_need} {request.unit} still needed
+        </span>
+        <span>Needed by {request.needed_by}</span>
+        <span>{request.category}</span>
+      </div>
+      {action && <div className="actions">{action}</div>}
+    </div>
+  );
+}
+
+export interface LabelData {
+  type: string;
+  code: string;
+  product: string;
+  batch: string;
+  quantity: string;
+  from: string;
+  to: string;
+}
+
+export function RoutingLabel({ label }: { label: LabelData | null }) {
+  if (!label) return null;
+  return (
+    <div className="labelprint">
+      <h2>Supply Bridge · {label.type}</h2>
+      <p>
+        <code>{label.code}</code>
+      </p>
+      <p>
+        <b>{label.product}</b>
+        <br />
+        Batch {label.batch} · {label.quantity}
+      </p>
+      <p>
+        From {label.from}
+        <br />
+        To {label.to}
+      </p>
+      <p>
+        Verify package, batch, quantity and handling requirements before
+        acceptance.
+      </p>
+    </div>
+  );
+}
