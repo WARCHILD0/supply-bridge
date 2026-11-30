@@ -138,3 +138,7 @@
 ## 2026-11-30 14:07
 
 - Added a searchable Lagos facility quick-select to workspace creation. Selecting a recognized facility fills its organization name, city, and address; unlisted organizations can still be entered manually.
+
+## 2026-11-30 14:12
+
+- Implemented a functional public contact form with server-side validation, honeypot filtering, per-email rate limiting, SQLite persistence, success references, and browser-verified submission feedback.

@@ -85,3 +85,5 @@
 - Public FAQ — refined: the FAQ now contains five focused questions covering participants, matching, accepted offers, payment release, and package confirmation.
 
 - 2026-11-30 - Lagos facility onboarding — implemented. New facilities can search a practical Lagos quick-select list or enter an unlisted organization manually; selecting a listed entry pre-fills address information.
+
+- Contact enquiry capture — implemented: visitors can submit categorized enquiries, receive a reference number, and have the message stored for later review without requiring an account.

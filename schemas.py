@@ -1,4 +1,5 @@
 from datetime import date
+from typing import Literal
 
 from pydantic import BaseModel, Field
 
@@ -16,6 +17,15 @@ class SignupInput(BaseModel):
 class LoginInput(BaseModel):
     email: str
     password: str
+
+
+class ContactMessageInput(BaseModel):
+    name: str = Field(min_length=2, max_length=120)
+    email: str = Field(min_length=5, max_length=254, pattern=r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
+    organization: str | None = Field(default=None, max_length=160)
+    topic: Literal["general", "network", "support", "partnership"]
+    message: str = Field(min_length=20, max_length=2000)
+    website: str = Field(default="", max_length=200)
 
 class StockInput(BaseModel):
     organization_id: int

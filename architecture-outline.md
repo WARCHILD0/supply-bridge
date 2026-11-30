@@ -69,3 +69,5 @@ Authentication and organization authorization are enforced server-side. Password
 - Public-facing chrome is centralized in src/components/PublicChrome.tsx, reusable FAQ content lives in src/content/public.ts, and static informational routes use the shared public shell for consistent navigation, accessibility, and footer content.
 
 - The onboarding directory is a local, typed static dataset used only to prefill facility details. It does not assert verification status or replace facility onboarding review.
+
+- Public contact submissions are accepted by POST /api/contact, validated through ContactMessageInput, rate-limited per email, and stored in the contact_messages SQLite table with a new status and timestamp; email delivery remains intentionally out of scope.

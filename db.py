@@ -184,6 +184,18 @@ def initialize() -> None:
                 status TEXT NOT NULL DEFAULT 'awaiting_funding',
                 funded_at TEXT, released_at TEXT, created_at TEXT NOT NULL
             );
+            CREATE TABLE IF NOT EXISTS contact_messages (
+                id INTEGER PRIMARY KEY,
+                name TEXT NOT NULL,
+                email TEXT NOT NULL,
+                organization TEXT,
+                topic TEXT NOT NULL,
+                message TEXT NOT NULL,
+                status TEXT NOT NULL DEFAULT 'new',
+                created_at TEXT NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS contact_messages_email_created_idx
+                ON contact_messages(email, created_at);
         """)
         organization_columns = {row["name"] for row in connection.execute("PRAGMA table_info(organizations)")}
         if "address" not in organization_columns:

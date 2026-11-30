@@ -761,7 +761,7 @@ select:focus {
 .faq-list details[open] summary span { transform: rotate(45deg); }
 .faq-list details p { max-width: 680px; margin: -5px 35px 20px 0; color: var(--color-muted); font-size: 13px; line-height: 1.7; }
 
-.info-hero,.policy-header,.info-split,.principles-grid,.info-cta,.faq-page-layout,.contact-grid,.legal-copy { width: min(1160px, calc(100% - 80px)); margin-left: auto; margin-right: auto; }
+.info-hero,.policy-header,.info-split,.principles-grid,.info-cta,.faq-page-layout,.contact-form-section,.contact-grid,.legal-copy { width: min(1160px, calc(100% - 80px)); margin-left: auto; margin-right: auto; }
 .info-hero { min-height: 470px; display: flex; flex-direction: column; justify-content: center; padding: 65px 0 90px; }
 .info-hero.compact { min-height: 360px; }
 .info-hero h1 { max-width: 950px; margin: 18px 0 22px; font: normal clamp(60px, 7.2vw, 102px)/.94 "Instrument Serif",serif; letter-spacing: -.045em; }
@@ -781,6 +781,22 @@ select:focus {
 .faq-page-layout { display: grid; grid-template-columns: 300px minmax(0,1fr); gap: 95px; padding: 20px 0 100px; }
 .faq-page-layout aside h2 { margin: 12px 0; font: normal 36px "Instrument Serif",serif; }
 .faq-page-layout aside p { color: var(--color-muted); font-size: 13px; line-height: 1.6; }
+.contact-form-section { display: grid; grid-template-columns: minmax(260px, .7fr) minmax(0, 1.3fr); gap: 90px; padding: 58px 0 90px; border-top: 1px solid var(--color-border-subtle); }
+.contact-form-section>div h2 { margin: 14px 0 13px; font: normal 42px "Instrument Serif",serif; }
+.contact-form-section>div p { max-width: 330px; color: var(--color-muted); font-size: 13px; line-height: 1.65; }
+.contact-form { position: relative; display: grid; gap: 20px; }
+.contact-form-fields { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+.contact-form label { display: grid; gap: 8px; color: var(--color-brand-strong); font-size: 12px; font-weight: 700; }
+.contact-form label>span { color: var(--color-muted); font-size: 10px; font-weight: 500; }
+.contact-form input,.contact-form select,.contact-form textarea { width: 100%; border: 1px solid var(--color-border); border-radius: var(--radius-control); background: var(--color-surface); color: var(--color-ink); padding: 13px 14px; font: inherit; font-size: 13px; }
+.contact-form input,.contact-form select { min-height: 49px; }
+.contact-form textarea { min-height: 150px; resize: vertical; line-height: 1.55; }
+.contact-form-actions { display: flex; align-items: center; gap: 20px; }
+.contact-form-actions small { color: var(--color-muted); font-size: 10px; }
+.contact-honeypot { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+.contact-form-status { display: flex; flex-direction: column; gap: 3px; padding: 13px 15px; border-radius: var(--radius-control); font-size: 12px; }
+.contact-form-status.success { background: #e8f8ef; color: #1f6948; }
+.contact-form-status.error { background: #fff0ed; color: #a6423b; }
 .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); margin-bottom: 105px; border-top: 1px solid var(--color-border-subtle); }
 .contact-grid article { min-height: 245px; padding: 38px 45px 38px 0; border-bottom: 1px solid var(--color-border-subtle); }
 .contact-grid article:nth-child(even) { padding-left: 45px; border-left: 1px solid var(--color-border-subtle); }
@@ -911,12 +927,15 @@ select:focus {
   .footer-brand { grid-column: 1 / -1; }
   .footer-contact { grid-column: 1 / -1; }
   .site-footer-bottom { flex-direction: column; gap: 7px; }
-  .info-hero,.policy-header,.info-split,.principles-grid,.info-cta,.faq-page-layout,.contact-grid,.legal-copy { width: calc(100% - 38px); }
+  .info-hero,.policy-header,.info-split,.principles-grid,.info-cta,.faq-page-layout,.contact-form-section,.contact-grid,.legal-copy { width: calc(100% - 38px); }
   .info-hero { min-height: 0; padding: 70px 0; }
   .info-hero.compact { min-height: 0; }
   .info-hero h1,.info-hero.compact h1 { font-size: 56px; }
   .info-hero>p { font-size: 14px; }
   .info-split,.faq-page-layout { grid-template-columns: 1fr; gap: 30px; padding: 55px 0; }
+  .contact-form-section { grid-template-columns: 1fr; gap: 25px; padding: 45px 0 70px; }
+  .contact-form-fields { grid-template-columns: 1fr; }
+  .contact-form-actions { align-items: flex-start; flex-direction: column; gap: 10px; }
   .principles-grid,.contact-grid { grid-template-columns: 1fr; }
   .principles-grid article,.principles-grid article:first-child { padding: 27px 0; }
   .principles-grid article + article { border-top: 1px solid var(--color-border-subtle); border-left: 0; }

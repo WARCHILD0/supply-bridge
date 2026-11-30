@@ -11,6 +11,27 @@ from app import app
 
 
 class SupplyWorkflowTest(unittest.TestCase):
+    def test_public_contact_message_is_validated_and_stored(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(db, "DB_PATH", Path(directory) / "test.db"):
+            db.initialize()
+            client = TestClient(app)
+            message = {
+                "name": "Ada Support",
+                "email": "ada@example.test",
+                "organization": "Riverside Clinic",
+                "topic": "network",
+                "message": "We would like to understand how our clinic can join the network.",
+                "website": "",
+            }
+            response = client.post("/api/contact", json=message)
+            self.assertEqual(response.status_code, 201)
+            self.assertTrue(response.json()["reference"].startswith("SB-CON-"))
+            self.assertEqual(client.post("/api/contact", json={**message, "message": "Too short"}).status_code, 422)
+            with db.database() as connection:
+                stored = connection.execute("SELECT * FROM contact_messages").fetchone()
+            self.assertEqual(stored["email"], "ada@example.test")
+            self.assertEqual(stored["status"], "new")
+
     def test_authenticated_transfer_and_supplier_order(self):
         with tempfile.TemporaryDirectory() as directory, patch.object(db, "DB_PATH", Path(directory) / "test.db"):
             db.initialize()
