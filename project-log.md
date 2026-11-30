@@ -106,3 +106,7 @@
 ## 2026-11-30 13:37
 
 - Added a transfer progress timeline to make escrow funding, dispatch, and receipt confirmation visible as one guided operational sequence.
+
+## 2026-11-30 13:39
+
+- Upgraded the delivery-proof visual with a branded Supply Bridge medicine label containing route details, a QR code, barcode, and scanner-directed receipt confirmation cue.

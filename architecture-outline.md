@@ -61,3 +61,5 @@ Authentication and organization authorization are enforced server-side. Password
 - Dashboard network cards invoke the same context-managed fulfilment intent used by Requests and Inventory, preventing a separate or divergent fulfilment flow.
 
 - Transfer cards derive their visual progress state from existing transfer and escrow records; no duplicate workflow state is stored in the client.
+
+- The receipt confirmation modal uses public/proof/delivery-scan-preview-branded.png as a privacy-safe workflow illustration; real confirmation remains governed by the authenticated transfer label-code endpoint rather than image content.
