@@ -198,7 +198,7 @@ export function Requests() {
             aria-label="Offer stock"
           >
             <h2>Offer {offer.product_name}</h2>
-            <p>Fulfil part or all of {offer.organization_name}'s request. Supply Bridge records the agreed transfer value; payment is arranged directly between both organizations.</p>
+            <p>Fulfil part or all of {offer.organization_name}'s request. Supply Bridge records the agreed transfer value and holds it in simulated escrow until the recipient confirms the labeled package.</p>
             {stock.length ? (
               <form className="fields" onSubmit={offerStock}>
                 <Field label="Available batch">
@@ -221,7 +221,7 @@ export function Requests() {
                     onChange={event => setOfferQuantity(event.target.value)}
                   />
                 </Field>
-                {selectedOfferStock && <div className="offer-value full"><span>Recorded transfer price</span><strong>{currency(selectedOfferStock.unit_price)} / {selectedOfferStock.unit}</strong><small>Estimated value: {currency((Number(offerQuantity) || 0) * selectedOfferStock.unit_price)}. Payment is arranged directly between organizations.</small></div>}
+                {selectedOfferStock && <div className="offer-value full"><span>Recorded transfer price</span><strong>{currency(selectedOfferStock.unit_price)} / {selectedOfferStock.unit}</strong><small>Estimated value: {currency((Number(offerQuantity) || 0) * selectedOfferStock.unit_price)}. Funds are held in simulated escrow until the recipient confirms the label.</small></div>}
                 <div className="form-actions">
                   <button
                     type="button"
