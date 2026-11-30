@@ -2,6 +2,7 @@
 
 ## Completed
 
+- [x] Unify the public and portal visual system and add intentional brand storytelling.
 - [x] Add Supply Bridge branding to printable transfer labels.
 - [x] Add coordinated brand-story assets and align offer copy with the escrow lifecycle.
 - [x] Add seamless stock-to-offer navigation, inventory match actions, and paired escrow test workspaces.

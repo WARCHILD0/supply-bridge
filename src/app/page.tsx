@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { BrandLogo } from "../components/BrandLogo";
 import { SupplyIcon } from "../components/SupplyIcon";
@@ -27,6 +28,40 @@ export default function LandingPage() {
       </section>
       <section className="landing-band"><p>Built for the people who keep care moving.</p><div><span>HOSPITALS</span><span>PHARMACIES</span><span>MEDICAL SUPPLIERS</span></div></section>
       <section className="landing-feature"><div><span className="section-label">THE WORKFLOW</span><h2>Know what is available.<br/><em>Act before it is wasted.</em></h2></div><p>Inventory, requests, transfers and supplier orders live in one workspace. Your team sees what it owns, what others need, and where every order stands.</p></section>
+      <section className="brand-stories" aria-label="How Supply Bridge helps">
+        <article className="brand-story">
+          <div className="brand-story-copy">
+            <span className="section-label">HAVE MORE THAN YOU NEED?</span>
+            <h2>Put excess stock <em>where care needs it.</em></h2>
+            <p>List sealed, usable supplies your team can share. Supply Bridge finds matching needs nearby and keeps the handoff visible from offer to receipt.</p>
+            <div className="brand-story-points" aria-label="Benefits of listing excess stock">
+              <span><i aria-hidden />Match surplus to verified requests</span>
+              <span><i aria-hidden />Protect value before stock expires</span>
+              <span><i aria-hidden />Track dispatch, receipt and payment</span>
+            </div>
+          </div>
+          <div className="brand-story-media">
+            <Image src="/brand-stories/lagos-dispatch-team.png" alt="Healthcare logistics team preparing sealed supplies for dispatch" fill sizes="(max-width: 950px) 100vw, 52vw" />
+            <span className="brand-story-badge">Excess at one facility can become continuity of care at another.</span>
+          </div>
+        </article>
+        <article className="brand-story">
+          <div className="brand-story-copy">
+            <span className="section-label">NEED SOMETHING URGENTLY?</span>
+            <h2>Find it nearby. <em>Keep care moving.</em></h2>
+            <p>Describe what you need and when. We surface eligible stock from nearby facilities, explain each match, and provide supplier fallback when transfers cannot cover the request.</p>
+            <div className="brand-story-points" aria-label="Benefits of requesting urgent stock">
+              <span><i aria-hidden />Rank nearby eligible stock</span>
+              <span><i aria-hidden />See quantity, shelf life and distance</span>
+              <span><i aria-hidden />Use tracked supplier fallback when needed</span>
+            </div>
+          </div>
+          <div className="brand-story-media">
+            <Image src="/brand-stories/lagos-clinic-receipt.png" alt="Clinic staff receiving a sealed medical supply delivery" fill sizes="(max-width: 950px) 100vw, 52vw" />
+            <span className="brand-story-badge">From urgent request to confirmed receipt, every step stays connected.</span>
+          </div>
+        </article>
+      </section>
     </main>
     <footer className="public-footer"><span>Supply Bridge</span><span>Connected care supply network</span></footer>
   </div>;

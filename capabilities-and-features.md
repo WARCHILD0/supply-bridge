@@ -65,3 +65,5 @@
 - 2026-11-30 - Brand-story assets — implemented. Privacy-safe dispatch and receipt photography is available for landing-page storytelling without introducing user data or operational dependencies.
 
 - 2026-11-30 - Branded transfer labels — implemented. Printed labels display the Supply Bridge logo and transfer type while preserving the scannable label code and handoff record.
+
+- Intentional brand storytelling — implemented: the landing page now explains both excess-stock sharing and urgent sourcing with coordinated real-world imagery, operational benefits, responsive layouts, and accessible alternative text.

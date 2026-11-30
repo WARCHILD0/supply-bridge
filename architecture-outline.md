@@ -55,3 +55,5 @@ Authentication and organization authorization are enforced server-side. Password
 - Two static, privacy-safe brand-story image assets now live under public/brand-stories for use by the landing-page presentation layer; the receipt proof image remains isolated under public/proof for the transfer workflow.
 
 - Printable transfer labels now reuse the shared static brand asset from public/brand so operational paperwork retains a consistent identity without adding a network dependency.
+
+- The shared visual system is defined in src/style.css with restrained surface, border, radius, and accent roles; Next.js metadata serves the cropped globe mark from src/app/icon.png, while paired brand photography lives under public/brand-stories.

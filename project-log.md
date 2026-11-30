@@ -94,3 +94,7 @@
 ## 2026-11-30 13:14
 
 - Added the Supply Bridge wordmark to printable transfer handoff labels, alongside the label type and existing package, route, value, and signature fields.
+
+## 2026-11-30 13:27
+
+- Unified the public site, authentication screens, and operations portal around a restrained surface hierarchy; added paired surplus-dispatch and urgent-receipt brand stories, a globe favicon, and responsive navigation refinements.
