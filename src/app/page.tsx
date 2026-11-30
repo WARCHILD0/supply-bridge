@@ -1,14 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BrandLogo } from "../components/BrandLogo";
+import { FAQList } from "../components/FAQList";
+import { PublicFooter, PublicHeader } from "../components/PublicChrome";
 import { SupplyIcon } from "../components/SupplyIcon";
 
 export default function LandingPage() {
   return <div className="public-page">
-    <header className="public-header">
-      <BrandLogo />
-      <nav aria-label="Account"><Link className="text-link" href="/sign-in">Sign in</Link><Link className="public-button outline" href="/join">Join the network <span aria-hidden>↗</span></Link></nav>
-    </header>
+    <PublicHeader />
     <main>
       <section className="landing-hero">
         <div className="landing-copy">
@@ -27,7 +25,7 @@ export default function LandingPage() {
         </div>
       </section>
       <section className="landing-band"><p>Built for the people who keep care moving.</p><div><span>HOSPITALS</span><span>PHARMACIES</span><span>MEDICAL SUPPLIERS</span></div></section>
-      <section className="landing-feature" aria-labelledby="workflow-title">
+      <section className="landing-feature" id="how-it-works" aria-labelledby="workflow-title">
         <div><span className="section-label">ONE CONNECTED WORKFLOW</span><h2 id="workflow-title">Know what is available.<br/><em>Act before it is wasted.</em></h2></div>
         <p>Inventory, requests, transfers and supplier orders live in one workspace. Your team sees what it owns, what others need, and where every movement stands.</p>
         <ol className="workflow-rail">
@@ -86,7 +84,11 @@ export default function LandingPage() {
           </div>
         </article>
       </section>
+      <section className="landing-faq" aria-labelledby="landing-faq-title">
+        <div className="landing-faq-intro"><span className="section-label">COMMON QUESTIONS</span><h2 id="landing-faq-title">Understand every step <em>before you join.</em></h2><p>Clear answers about matching, payment protection and delivery confirmation.</p><Link href="/faq">View all questions →</Link></div>
+        <FAQList limit={5} />
+      </section>
     </main>
-    <footer className="public-footer"><span>Supply Bridge</span><span>Connected care supply network</span></footer>
+    <PublicFooter />
   </div>;
 }

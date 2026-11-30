@@ -122,3 +122,7 @@
 ## 2026-11-30 13:56
 
 - Expanded the public workflow story to explain offer acceptance, simulated escrow funding, receipt confirmation, and payment release to the sending facility.
+
+## 2026-11-30 14:04
+
+- Compacted landing-page photography, introduced shared public navigation and footer components, added an on-page FAQ, and launched About, FAQ, Contact, Terms, and Privacy routes.

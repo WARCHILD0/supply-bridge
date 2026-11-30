@@ -2,6 +2,7 @@
 
 ## Completed
 
+- [x] Add compact landing imagery, professional public navigation, FAQ, legal pages, contact details, and working hours.
 - [x] Explain escrow-managed payment and receipt-triggered release on the landing page.
 - [x] Wire the branded scan-to-confirm delivery story into the landing page and simplify its visual hierarchy.
 - [x] Separate request creation screens from network fulfilment navigation.
