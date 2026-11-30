@@ -66,3 +66,11 @@
 ## 2026-11-30 12:28
 
 - Polished public and portal copy, removed prototype language from the user experience, and seeded a varied network of 100 organizations with hospitals, clinics, pharmacies, laboratories, specialist centres, suppliers, stock, and open requests for realistic exploration.
+
+## 2026-11-30 12:34
+
+- Added supply-aware icons using the structured catalog match produced by the AI-assisted request and stock drafting flow. Icons now update immediately in forms, persist consistently on request and inventory cards, and replace the unclear landing preview starburst. Covered protective equipment, wound care, linens, uniforms, medicines, kits, and a generic supply fallback. TypeScript, production build, backend tests, icon mapping checks, and responsive landing checks passed.
+
+## 2026-11-30 12:35
+
+- Replaced the permanent Getting started dashboard card with a session-dismissible onboarding prompt for new facility workspaces. It provides direct actions for listing stock, creating a request, or exploring Supply Finder.

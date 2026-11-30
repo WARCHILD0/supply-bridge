@@ -2,6 +2,8 @@
 
 ## Completed
 
+- [x] Replace permanent getting-started card with a dismissible onboarding prompt.
+- [x] Add AI-selected icons for requested and listed supply types.
 - [x] Seed a varied 100-organization network with stock and open requests for exploration.
 - [x] Remove the boxed backing from the account-page logo.
 - [x] Integrate the connected globe logo across public and portal headers with responsive sizing.

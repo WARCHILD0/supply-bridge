@@ -1,9 +1,11 @@
+import { useEffect, useState } from "react";
 import { useApp } from "../context";
 import { Empty, Heading, RequestCard, displayDate } from "../components";
 import { findExpiryRescue, findSources } from "../lib/supply-finder";
 
 export function Dashboard() {
   const { data, organizationId, navigate } = useApp();
+  const [showOnboarding, setShowOnboarding] = useState(false);
   const organization = data.organizations.find(item => item.id === organizationId);
   const stock = data.inventory.filter(item => item.organization_id === organizationId);
   const networkNeeds = data.requests.filter(request => request.organization_id !== organizationId && request.status === "open" && request.available_need > 0);
@@ -12,6 +14,22 @@ export function Dashboard() {
   const ownOpenNeeds = data.requests.filter(request => request.organization_id === organizationId && request.status === "open" && request.available_need > 0);
   const topMatch = organization && ownOpenNeeds[0] ? findSources(ownOpenNeeds[0], organization, data.inventory)[0] : undefined;
   const expiryRescue = findExpiryRescue(organizationId, data.inventory, data.requests);
+  const isNewWorkspace = !supplier && stock.length === 0 && ownOpenNeeds.length === 0 && !data.transfers.some(item => item.sender_id === organizationId || item.requester_id === organizationId) && !data.orders.some(item => item.requester_id === organizationId);
+
+  useEffect(() => {
+    const dismissed = window.sessionStorage.getItem(`supply-bridge:onboarding:${organizationId}`);
+    if (isNewWorkspace && !dismissed) setShowOnboarding(true);
+  }, [isNewWorkspace, organizationId]);
+
+  function dismissOnboarding() {
+    window.sessionStorage.setItem(`supply-bridge:onboarding:${organizationId}`, "dismissed");
+    setShowOnboarding(false);
+  }
+
+  function startOnboarding(page: "inventory" | "requests" | "finder") {
+    dismissOnboarding();
+    navigate(page);
+  }
 
   if (supplier) return <>
     <Heading title="Supplier desk" description={`${organization.name} · Orders and fulfillment`} />
@@ -44,9 +62,10 @@ export function Dashboard() {
         {networkNeeds.length ? networkNeeds.slice(0, 3).map(request => <RequestCard key={request.id} request={request} />) : <Empty>No open requests from the network right now.</Empty>}
         {networkNeeds.length > 3 && <button className="inline-link" onClick={() => navigate("requests")}>View all requests →</button>}
       </section>
-      <section className="panel"><div className="panel-title"><div><span className="section-label">YOUR WORKSPACE</span><h3>{stock.length ? "Recent activity" : "Getting started"}</h3></div></div>
-        {stock.length ? (data.events.length ? data.events.slice(0, 5).map(event => <div className="activity" key={event.id}><strong>{event.detail}</strong><div className="muted">{displayDate(event.created_at)}</div></div>) : <Empty>Your first movement will appear here.</Empty>) : <div className="getting-started"><div><span>1</span><p><strong>Add your first stock line</strong><small>Use a product code or choose from the catalog.</small></p></div><div><span>2</span><p><strong>Respond to a request</strong><small>Offer a quantity from a batch you hold.</small></p></div><div><span>3</span><p><strong>Confirm the handoff</strong><small>Record dispatch and receipt to update inventory.</small></p></div></div>}
+      <section className="panel"><div className="panel-title"><div><span className="section-label">YOUR WORKSPACE</span><h3>Recent activity</h3></div></div>
+        {data.events.length ? data.events.slice(0, 5).map(event => <div className="activity" key={event.id}><strong>{event.detail}</strong><div className="muted">{displayDate(event.created_at)}</div></div>) : <Empty>Your first movement will appear here.</Empty>}
       </section>
     </div>
+    {showOnboarding && <div className="onboarding-backdrop" role="presentation"><section className="onboarding-prompt" role="dialog" aria-modal="true" aria-labelledby="onboarding-title"><button className="onboarding-close" onClick={dismissOnboarding} aria-label="Skip getting started">×</button><span className="section-label">WELCOME TO SUPPLY BRIDGE</span><h2 id="onboarding-title">Need a hand getting started?</h2><p>Choose what you want to do first. You can return to any of these from the navigation whenever you need them.</p><div className="onboarding-options"><button onClick={() => startOnboarding("inventory")}><span>01</span><div><strong>List available stock</strong><small>Share supplies your organization can offer.</small></div><b>→</b></button><button onClick={() => startOnboarding("requests")}><span>02</span><div><strong>Create a request</strong><small>Tell the network what you need and when.</small></div><b>→</b></button><button onClick={() => startOnboarding("finder")}><span>03</span><div><strong>Explore Supply Finder</strong><small>See how matching and supplier fallback work.</small></div><b>→</b></button></div><button className="onboarding-skip" onClick={dismissOnboarding}>Skip for now</button></section></div>}
   </>;
 }

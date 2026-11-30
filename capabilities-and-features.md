@@ -51,3 +51,7 @@
 - 2026-11-30 - Refined account-page branding: removed the cream logo backing; the transparent lockup now sits directly on periwinkle.
 
 - Explorable network — implemented. The initial data set includes more than 100 hospitals, clinics, pharmacies, laboratories, specialist centres, and suppliers, with a mix of listed inventory and open needs.
+
+- 2026-11-30 - Supply-aware icons: implemented. AI-assisted drafts display an icon based on the validated catalog match; manual product changes update it immediately, and saved request/inventory cards reuse the same mapping.
+
+- Workspace onboarding prompt — implemented. New facility workspaces without stock, needs, or movements see a dismissible session prompt with direct navigation to inventory, requests, or Supply Finder.
