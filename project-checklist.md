@@ -2,6 +2,7 @@
 
 ## Completed
 
+- [x] Add simulated escrow funding and label-scan release to transfers.
 - [x] Make request counts actionable and add printable fulfilment details.
 - [x] Replace permanent getting-started card with a dismissible onboarding prompt.
 - [x] Add AI-selected icons for requested and listed supply types.

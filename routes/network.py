@@ -82,6 +82,13 @@ def state(user: dict = Depends(current_user)):
             JOIN organizations holder ON holder.id=f.holder_id
             WHERE f.requester_id=? OR f.holder_id=? ORDER BY f.id DESC
         """, (organization_id, organization_id))
+        escrows = rows(connection, """
+            SELECT e.*, t.label_code, payer.name payer_name, payee.name payee_name
+            FROM escrow_payments e JOIN transfers t ON t.id=e.transfer_id
+            JOIN organizations payer ON payer.id=e.payer_id
+            JOIN organizations payee ON payee.id=e.payee_id
+            WHERE e.payer_id=? OR e.payee_id=? ORDER BY e.id DESC
+        """, (organization_id, organization_id))
         visible_ids = {
             "inventory": {item["id"] for item in inventory},
             "request": {item["id"] for item in requests if item["organization_id"] == organization_id},
@@ -92,7 +99,7 @@ def state(user: dict = Depends(current_user)):
                   if item["reference_id"] in visible_ids.get(item["kind"], set())][:40]
     return {
         "organizations": organizations, "products": products, "inventory": inventory,
-        "requests": requests, "transfers": transfers, "orders": orders, "referrals": referrals,
+        "requests": requests, "transfers": transfers, "orders": orders, "referrals": referrals, "escrows": escrows,
         "events": events,
         "data_label": "Supply Bridge network records",
     }

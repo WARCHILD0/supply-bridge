@@ -51,9 +51,14 @@ class SupplyWorkflowTest(unittest.TestCase):
             })
             transfer_id = offer.json()["id"]
             self.assertEqual(receiver.post(f"/api/transfers/{transfer_id}/dispatch", json={"actor_id": sender_id}).status_code, 403)
+            self.assertEqual(sender.post(f"/api/transfers/{transfer_id}/dispatch", json={"actor_id": sender_id}).status_code, 409)
+            self.assertEqual(receiver.post(f"/api/transfers/{transfer_id}/fund-escrow", json={"actor_id": receiver_id}).status_code, 200)
             self.assertEqual(sender.post(f"/api/transfers/{transfer_id}/dispatch", json={"actor_id": sender_id}).status_code, 200)
-            self.assertEqual(receiver.post(f"/api/transfers/{transfer_id}/receive", json={"actor_id": receiver_id}).status_code, 200)
-            self.assertEqual(receiver.post(f"/api/transfers/{transfer_id}/receive", json={"actor_id": receiver_id}).status_code, 409)
+            self.assertEqual(receiver.post(f"/api/transfers/{transfer_id}/receive", json={"actor_id": receiver_id, "label_code": offer.json()["label_code"]}).status_code, 200)
+            self.assertEqual(receiver.post(f"/api/transfers/{transfer_id}/receive", json={"actor_id": receiver_id, "label_code": offer.json()["label_code"]}).status_code, 409)
+
+            escrow = receiver.get("/api/state").json()["escrows"]
+            self.assertEqual(escrow[0]["status"], "released")
 
             second_request = receiver.post("/api/requests", json={
                 "organization_id": receiver_id, "product_id": 4, "quantity": 10,

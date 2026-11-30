@@ -48,5 +48,10 @@ def offer_transfer(request_id: int,payload: TransferInput, user: dict = Depends(
         transfer_id=cursor.lastrowid
         code=f"SB-TRF-{transfer_id:06d}"
         connection.execute("UPDATE transfers SET label_code=? WHERE id=?",(code,transfer_id))
-        event(connection,"transfer",transfer_id,"Offer created; stock reserved for receiver")
+        connection.execute(
+            """INSERT INTO escrow_payments(transfer_id,payer_id,payee_id,amount,created_at)
+               VALUES (?,?,?,?,?)""",
+            (transfer_id, request["organization_id"], sender["id"], payload.quantity * stock["unit_price"], now()),
+        )
+        event(connection,"transfer",transfer_id,"Offer created; awaiting simulated escrow funding")
     return {"id":transfer_id,"label_code":code}

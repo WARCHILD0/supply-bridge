@@ -78,3 +78,7 @@
 ## 2026-11-30 12:42
 
 - Made dashboard metrics actionable, added full request detail dialogs for own and network requests, surfaced agreed transfer value before offering stock, directed completed offers to Transfers, and expanded printable labels with a physical handoff confirmation section.
+
+## 2026-11-30 12:54
+
+- Added simulated escrow to transfers. A requester funds the recorded transfer amount, the holder may dispatch only after funding, and a matching Supply Bridge label scan on receipt releases the simulated escrow while reconciling inventory.

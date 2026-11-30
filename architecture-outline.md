@@ -47,3 +47,5 @@ Authentication and organization authorization are enforced server-side. Password
 - src/components/SupplyIcon.tsx centrally maps trusted catalog attributes to Lucide icons. The AI continues to return a validated catalog product; UI icon selection derives from that product rather than accepting arbitrary icon names from model output.
 
 - Transfer value is recorded from the holder inventory line and printed on the movement label. Supply Bridge does not process payment; physical handoff confirmation is captured on a printable paper record.
+
+- Each newly offered transfer creates one escrow record. Funding and release occur in the same protected transaction flow as dispatch and receipt; receipt requires the printed label code and releases only funded escrow.

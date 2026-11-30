@@ -9,24 +9,35 @@ import {
   Status,
   type LabelData,
 } from "../components";
-import type { SupplierOrder } from "../types";
+import type { SupplierOrder, Transfer } from "../types";
 
 export function Transfers({ print }: { print: (label: LabelData) => void }) {
   const { data, organizationId, run } = useApp();
+  const [receipt, setReceipt] = useState<Transfer | null>(null);
   const transfers = data.transfers.filter(
     (item) =>
       item.sender_id === organizationId || item.requester_id === organizationId,
   );
+  async function receiveTransfer(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!receipt) return;
+    const values = new FormData(event.currentTarget);
+    if (await run(`/transfers/${receipt.id}/receive`, { actor_id: organizationId, label_code: String(values.get("label_code")).trim() })) setReceipt(null);
+  }
   return (
     <>
       <Heading
         title="Transfers"
-        description="Every movement has a routing label and receiving confirmation."
+        description="Fund simulated escrow, dispatch the labeled package, then scan the label to release it."
       />
+      <div className="notice">Simulated escrow records the agreed value only. No real money, cards, or bank accounts are used.</div>
       <section className="panel">
         {transfers.length ? (
           transfers.map((item) => (
             <div className="record" key={item.id}>
+              {(() => {
+                const escrow = data.escrows.find(payment => payment.transfer_id === item.id);
+                return <>
               <div className="record-head">
                 <div>
                   <h3>{item.product_name}</h3>
@@ -44,6 +55,7 @@ export function Transfers({ print }: { print: (label: LabelData) => void }) {
                 <span>Batch {item.batch}</span>
                 <span>{currency(item.quantity * item.unit_price)} total</span>
                 <span>Expiry {item.expiry || "N/A"}</span>
+                {escrow && <span>Escrow {escrow.status.replace("_", " ")}</span>}
               </div>
               <div className="actions">
                 <button
@@ -63,8 +75,9 @@ export function Transfers({ print }: { print: (label: LabelData) => void }) {
                 >
                   Print routing label
                 </button>
+                {item.requester_id === organizationId && item.status === "offered" && escrow?.status === "awaiting_funding" && <button className="button dark small" onClick={() => run(`/transfers/${item.id}/fund-escrow`, { actor_id: organizationId })}>Fund simulated escrow · {currency(escrow.amount)}</button>}
                 {item.sender_id === organizationId &&
-                  item.status === "offered" && (
+                  item.status === "offered" && escrow?.status === "funded" && (
                     <button
                       className="button dark small"
                       onClick={() =>
@@ -80,22 +93,21 @@ export function Transfers({ print }: { print: (label: LabelData) => void }) {
                   item.status === "dispatched" && (
                     <button
                       className="button dark small"
-                      onClick={() =>
-                        run(`/transfers/${item.id}/receive`, {
-                          actor_id: organizationId,
-                        })
-                      }
+                      onClick={() => setReceipt(item)}
                     >
-                      Confirm received
+                      Scan label &amp; confirm receipt
                     </button>
                   )}
               </div>
+              </>;
+              })()}
             </div>
           ))
         ) : (
           <Empty>No transfers yet. Answer a request to create one.</Empty>
         )}
       </section>
+      {receipt && <div className="modal-backdrop"><div className="panel modal" role="dialog" aria-modal="true" aria-label="Scan Supply Bridge label"><h2>Scan the Supply Bridge label</h2><p>Enter the label code from the package. Confirming receipt reconciles inventory and releases the simulated escrow.</p><form className="fields" onSubmit={receiveTransfer}><Field label="Label code"><input name="label_code" required autoFocus placeholder={receipt.label_code} /></Field><div className="form-actions"><button type="button" className="button secondary" onClick={() => setReceipt(null)}>Cancel</button><button className="button dark">Confirm receipt &amp; release</button></div></form></div></div>}
     </>
   );
 }

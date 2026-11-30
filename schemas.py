@@ -49,6 +49,10 @@ class ActionInput(BaseModel):
     actor_id: int
 
 
+class TransferReceiptInput(ActionInput):
+    label_code: str = Field(min_length=6, max_length=80)
+
+
 class OrderReceiptInput(ActionInput):
     batch: str = Field(min_length=1, max_length=80)
     expiry: date | None = None

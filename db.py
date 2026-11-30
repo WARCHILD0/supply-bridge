@@ -175,6 +175,15 @@ def initialize() -> None:
                 status TEXT NOT NULL DEFAULT 'requested', created_at TEXT NOT NULL,
                 UNIQUE(request_id, inventory_id)
             );
+            CREATE TABLE IF NOT EXISTS escrow_payments (
+                id INTEGER PRIMARY KEY,
+                transfer_id INTEGER NOT NULL UNIQUE REFERENCES transfers(id) ON DELETE CASCADE,
+                payer_id INTEGER NOT NULL REFERENCES organizations(id),
+                payee_id INTEGER NOT NULL REFERENCES organizations(id),
+                amount REAL NOT NULL CHECK(amount >= 0),
+                status TEXT NOT NULL DEFAULT 'awaiting_funding',
+                funded_at TEXT, released_at TEXT, created_at TEXT NOT NULL
+            );
         """)
         organization_columns = {row["name"] for row in connection.execute("PRAGMA table_info(organizations)")}
         if "address" not in organization_columns:
@@ -183,6 +192,16 @@ def initialize() -> None:
             connection.execute("ALTER TABLE organizations ADD COLUMN latitude REAL")
         if "longitude" not in organization_columns:
             connection.execute("ALTER TABLE organizations ADD COLUMN longitude REAL")
+        connection.execute("""
+            INSERT INTO escrow_payments(transfer_id,payer_id,payee_id,amount,status,created_at)
+            SELECT t.id, r.organization_id, i.organization_id, t.quantity * t.unit_price,
+                   CASE WHEN t.status='received' THEN 'released'
+                        WHEN t.status='dispatched' THEN 'funded'
+                        ELSE 'awaiting_funding' END,
+                   t.created_at
+            FROM transfers t JOIN requests r ON r.id=t.request_id JOIN inventory i ON i.id=t.inventory_id
+            WHERE NOT EXISTS (SELECT 1 FROM escrow_payments e WHERE e.transfer_id=t.id)
+        """)
         demo_locations = [
             ("14 Marina Road, Lagos Island", 6.4541, 3.3947, 1),
             ("12 Allen Avenue, Ikeja", 6.6018, 3.3515, 2),

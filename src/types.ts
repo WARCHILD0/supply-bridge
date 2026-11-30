@@ -109,6 +109,21 @@ export interface Referral {
   quantity: number;
   reserved: number;
 }
+
+export interface EscrowPayment {
+  id: number;
+  transfer_id: number;
+  payer_id: number;
+  payee_id: number;
+  amount: number;
+  status: "awaiting_funding" | "funded" | "released";
+  funded_at: string | null;
+  released_at: string | null;
+  created_at: string;
+  label_code: string;
+  payer_name: string;
+  payee_name: string;
+}
 export interface NetworkState {
   organizations: Organization[];
   products: Product[];
@@ -117,6 +132,7 @@ export interface NetworkState {
   transfers: Transfer[];
   orders: SupplierOrder[];
   referrals: Referral[];
+  escrows: EscrowPayment[];
   events: Activity[];
   data_label: string;
 }
