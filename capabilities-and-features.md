@@ -61,3 +61,5 @@
 - Simulated escrow — implemented. The recipient funds a recorded transfer amount before dispatch. A recipient scans the Supply Bridge transfer label on receipt; the app reconciles inventory and marks the simulated escrow released. It does not connect to real payment rails.
 
 - Seamless fulfilment — implemented. Stock can be added directly from an unavailable offer and the user returns to that offer. Inventory surfaces matching network needs with one-step offer actions. Simulated escrow uses a saved-card presentation and a delivery-proof receipt screen.
+
+- 2026-11-30 - Brand-story assets — implemented. Privacy-safe dispatch and receipt photography is available for landing-page storytelling without introducing user data or operational dependencies.

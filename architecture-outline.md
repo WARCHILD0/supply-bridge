@@ -51,3 +51,5 @@ Authentication and organization authorization are enforced server-side. Password
 - Each newly offered transfer creates one escrow record. Funding and release occur in the same protected transaction flow as dispatch and receipt; receipt requires the printed label code and releases only funded escrow.
 
 - App context now carries a pending fulfilment request between Requests and Inventory. Inventory pre-fills the requested product and returns to the offer once stock is saved. Payment and receipt simulation remains state-only and is enforced server-side by escrow status and scanned label code.
+
+- Two static, privacy-safe brand-story image assets now live under public/brand-stories for use by the landing-page presentation layer; the receipt proof image remains isolated under public/proof for the transfer workflow.

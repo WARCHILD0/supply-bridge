@@ -86,3 +86,7 @@
 ## 2026-11-30 13:05
 
 - Added context-preserving fulfilment navigation: a holder without matching stock can add the required item with fields prefilled, then returns to the original offer. Inventory now highlights matching network needs and opens the offer directly. Added saved-card simulated escrow and delivery-proof receipt sheets, plus matched holder/requester test workspaces.
+
+## 2026-11-30 13:11
+
+- Added two coordinated brand-story image assets for the landing experience and clarified that offer funds remain in simulated escrow until the recipient confirms the transfer label.
