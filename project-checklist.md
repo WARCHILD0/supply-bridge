@@ -2,6 +2,7 @@
 
 ## Completed
 
+- [x] Make request counts actionable and add printable fulfilment details.
 - [x] Replace permanent getting-started card with a dismissible onboarding prompt.
 - [x] Add AI-selected icons for requested and listed supply types.
 - [x] Seed a varied 100-organization network with stock and open requests for exploration.
@@ -34,6 +35,7 @@
 
 ## Pending / Next Up
 
+- [ ] Integrate a licensed payment provider only after payment terms, compliance, and reconciliation policy are defined.
 - [ ] Replace generated network records with verified partner organizations and live inventory feeds.
 - [ ] Run a pharmacist-led pilot to validate matching criteria, expiry rules, and handoff workflow.
 - [ ] Import and analyze the hackathon Health data for contextual findings.

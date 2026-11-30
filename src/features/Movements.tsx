@@ -57,6 +57,7 @@ export function Transfers({ print }: { print: (label: LabelData) => void }) {
                       quantity: `${item.quantity} ${item.unit}`,
                       from: item.sender_name,
                       to: item.receiver_name,
+                      declaredValue: currency(item.quantity * item.unit_price),
                     })
                   }
                 >
@@ -167,6 +168,7 @@ export function Orders({ print }: { print: (label: LabelData) => void }) {
                       quantity: `${item.quantity} ${item.unit}`,
                       from: item.supplier_name,
                       to: item.buyer_name,
+                      declaredValue: currency(item.quantity * item.unit_price),
                     })
                   }
                 >

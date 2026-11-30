@@ -45,3 +45,5 @@ Authentication and organization authorization are enforced server-side. Password
 - Startup seeds a deterministic simulated network only when it is missing. It contains 100 varied organizations, repeatable stock records, and open needs so Supply Finder can be explored without manual setup.
 
 - src/components/SupplyIcon.tsx centrally maps trusted catalog attributes to Lucide icons. The AI continues to return a validated catalog product; UI icon selection derives from that product rather than accepting arbitrary icon names from model output.
+
+- Transfer value is recorded from the holder inventory line and printed on the movement label. Supply Bridge does not process payment; physical handoff confirmation is captured on a printable paper record.

@@ -164,6 +164,7 @@ export function Inventory({ print }: { print: (label: LabelData) => void }) {
                         quantity: `${stock.quantity} ${stock.unit}`,
                         from: stock.organization_name,
                         to: "Inventory listing",
+                        declaredValue: currency(stock.quantity * stock.unit_price),
                       })
                     }
                   >

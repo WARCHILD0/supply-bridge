@@ -74,3 +74,7 @@
 ## 2026-11-30 12:35
 
 - Replaced the permanent Getting started dashboard card with a session-dismissible onboarding prompt for new facility workspaces. It provides direct actions for listing stock, creating a request, or exploring Supply Finder.
+
+## 2026-11-30 12:42
+
+- Made dashboard metrics actionable, added full request detail dialogs for own and network requests, surfaced agreed transfer value before offering stock, directed completed offers to Transfers, and expanded printable labels with a physical handoff confirmation section.

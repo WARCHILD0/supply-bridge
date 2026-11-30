@@ -22,6 +22,7 @@ interface Account {
 
 type Page =
   "overview" | "finder" | "inventory" | "requests" | "transfers" | "orders" | "history";
+type Metric = [title: string, value: number, destination?: Page];
 const pages: { id: Page; label: string }[] = [
   { id: "overview", label: "Overview" },
   { id: "finder", label: "Supply Finder" },
@@ -99,7 +100,7 @@ export default function App() {
   const myStock = data.inventory.filter(
     (item) => item.organization_id === organizationId,
   );
-  const metrics = supplier
+  const metrics: Metric[] = supplier
     ? [
         [
           "Open supplier orders",
@@ -107,6 +108,7 @@ export default function App() {
             (item) =>
               item.supplier_id === organizationId && item.status === "placed",
           ).length,
+          "orders",
         ],
         [
           "Dispatched",
@@ -115,6 +117,7 @@ export default function App() {
               item.supplier_id === organizationId &&
               item.status === "dispatched",
           ).length,
+          "orders",
         ],
         [
           "Delivered",
@@ -122,10 +125,12 @@ export default function App() {
             (item) =>
               item.supplier_id === organizationId && item.status === "received",
           ).length,
+          "history",
         ],
         [
           "Network facilities",
           data.organizations.filter((item) => item.role === "facility").length,
+          "requests",
         ],
       ]
     : [
@@ -135,10 +140,12 @@ export default function App() {
             (item) =>
               item.organization_id === organizationId && item.status === "open",
           ).length,
+          "requests",
         ],
         [
           "Available stock lines",
           myStock.filter((item) => item.quantity > item.reserved).length,
+          "inventory",
         ],
         [
           "Open network needs",
@@ -148,6 +155,7 @@ export default function App() {
               request.status === "open" &&
               request.available_need > 0,
           ).length,
+          "requests",
         ],
         [
           "Completed movements",
@@ -162,6 +170,7 @@ export default function App() {
                 item.status === "received" &&
                 item.requester_id === organizationId,
             ).length,
+          "history",
         ],
       ];
 
@@ -193,11 +202,18 @@ export default function App() {
           </button>
         </section>
         <section className="metrics">
-          {metrics.map(([title, value]) => (
-            <div className="metric" key={title}>
+          {metrics.map(([title, value, destination]) => (
+            <button
+              type="button"
+              className={`metric${destination ? " metric-button" : ""}`}
+              key={title}
+              onClick={() => destination && setPage(destination)}
+              disabled={!destination}
+              aria-label={destination ? `${title}: ${value}. View details.` : undefined}
+            >
               <span>{title}</span>
               <b>{value}</b>
-            </div>
+            </button>
           ))}
         </section>
         <div className="main">

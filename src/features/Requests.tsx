@@ -4,6 +4,7 @@ import { SupplyDescription } from "../components/SupplyDescription";
 import { SelectedSupply } from "../components/SupplyIcon";
 import type { SupplyDraft } from "../lib/supply-assistant";
 import {
+  currency,
   Empty,
   Field,
   Heading,
@@ -16,6 +17,9 @@ export function Requests() {
   const { data, organizationId, run, navigate } = useApp();
   const [offer, setOffer] = useState<Need | null>(null);
   const [order, setOrder] = useState<Need | null>(null);
+  const [details, setDetails] = useState<Need | null>(null);
+  const [offerInventoryId, setOfferInventoryId] = useState<number | null>(null);
+  const [offerQuantity, setOfferQuantity] = useState("");
   const [productId, setProductId] = useState<number | "">("");
   const [quantity, setQuantity] = useState("");
   const [neededBy, setNeededBy] = useState("");
@@ -41,6 +45,16 @@ export function Requests() {
     (item) => item.role === "supplier" && item.verified,
   );
   const selectedProduct = data.products.find((product) => product.id === productId);
+  const selectedOfferStock = stock.find(item => item.id === offerInventoryId) || stock[0];
+
+  function openOffer(request: Need) {
+    const firstEligibleStock = data.inventory.find(
+      item => item.organization_id === organizationId && item.product_id === request.product_id && item.quantity > item.reserved && (!item.expiry || item.expiry >= request.needed_by),
+    );
+    setOffer(request);
+    setOfferInventoryId(firstEligibleStock?.id ?? null);
+    setOfferQuantity(firstEligibleStock ? String(Math.min(firstEligibleStock.quantity - firstEligibleStock.reserved, request.available_need)) : "");
+  }
 
   function applyDraft(draft: SupplyDraft) {
     setProductId(draft.productId ?? "");
@@ -78,8 +92,10 @@ export function Requests() {
         inventory_id: Number(values.get("inventory_id")),
         quantity: Number(values.get("quantity")),
       })
-    )
+    ) {
       setOffer(null);
+      navigate("transfers");
+    }
   }
 
   async function placeOrder(event: FormEvent<HTMLFormElement>) {
@@ -142,17 +158,7 @@ export function Requests() {
               <RequestCard
                 key={request.id}
                 request={request}
-                action={
-                  request.available_need > 0 &&
-                  supplier && (
-                    <button
-                      className="button secondary small"
-                      onClick={() => setOrder(request)}
-                    >
-                      Order from supplier
-                    </button>
-                  )
-                }
+                action={<><button className="button secondary small" onClick={() => setDetails(request)}>View request</button>{request.available_need > 0 && supplier && <button className="button dark small" onClick={() => setOrder(request)}>Source from supplier</button>}</>}
               />
             ))
           ) : (
@@ -167,14 +173,7 @@ export function Requests() {
             <RequestCard
               key={request.id}
               request={request}
-              action={
-                <button
-                  className="button dark small"
-                  onClick={() => setOffer(request)}
-                >
-                  Offer stock
-                </button>
-              }
+              action={<><button className="button secondary small" onClick={() => setDetails(request)}>View request</button><button className="button dark small" onClick={() => openOffer(request)}>Offer stock</button></>}
             />
           ))
         ) : (
@@ -190,11 +189,11 @@ export function Requests() {
             aria-label="Offer stock"
           >
             <h2>Offer {offer.product_name}</h2>
-            <p>Fulfil part or all of {offer.organization_name}'s request.</p>
+            <p>Fulfil part or all of {offer.organization_name}'s request. Supply Bridge records the agreed transfer value; payment is arranged directly between both organizations.</p>
             {stock.length ? (
               <form className="fields" onSubmit={offerStock}>
                 <Field label="Available batch">
-                  <select name="inventory_id">
+                  <select name="inventory_id" value={selectedOfferStock?.id || ""} onChange={event => { const id = Number(event.target.value); const nextStock = stock.find(item => item.id === id); setOfferInventoryId(id); setOfferQuantity(nextStock ? String(Math.min(nextStock.quantity - nextStock.reserved, offer.available_need)) : ""); }}>
                     {stock.map((item) => (
                       <option value={item.id} key={item.id}>
                         {item.batch} · {item.quantity - item.reserved} available
@@ -207,10 +206,13 @@ export function Requests() {
                     name="quantity"
                     type="number"
                     min="1"
-                    max={offer.available_need}
+                    max={Math.min(offer.available_need, selectedOfferStock ? selectedOfferStock.quantity - selectedOfferStock.reserved : offer.available_need)}
                     required
+                    value={offerQuantity}
+                    onChange={event => setOfferQuantity(event.target.value)}
                   />
                 </Field>
+                {selectedOfferStock && <div className="offer-value full"><span>Recorded transfer price</span><strong>{currency(selectedOfferStock.unit_price)} / {selectedOfferStock.unit}</strong><small>Estimated value: {currency((Number(offerQuantity) || 0) * selectedOfferStock.unit_price)}. Payment is arranged directly between organizations.</small></div>}
                 <div className="form-actions">
                   <button
                     type="button"
@@ -219,7 +221,7 @@ export function Requests() {
                   >
                     Cancel
                   </button>
-                  <button className="button dark">Reserve and offer</button>
+                  <button className="button dark">Create transfer &amp; print label</button>
                 </div>
               </form>
             ) : (
@@ -238,6 +240,18 @@ export function Requests() {
           </div>
         </div>
       )}
+      {details && (
+        <div className="modal-backdrop">
+          <div className="panel modal request-detail" role="dialog" aria-modal="true" aria-label="Request details">
+            <button className="dialog-close" onClick={() => setDetails(null)} aria-label="Close request details">×</button>
+            <span className="section-label">REQUEST #{details.id}</span>
+            <h2>{details.product_name}</h2>
+            <div className="request-detail-grid"><div><small>STATUS</small><strong>{details.status}</strong></div><div><small>REMAINING</small><strong>{details.available_need} {details.unit}</strong></div><div><small>NEEDED BY</small><strong>{details.needed_by}</strong></div><div><small>REQUESTED BY</small><strong>{details.organization_name}</strong></div></div>
+            <p>{details.organization_id === organizationId ? "This request is visible to eligible network holders. You can source its outstanding quantity directly from a supplier." : "If you have eligible stock, create a transfer offer. The recipient can then track dispatch and receipt."}</p>
+            <div className="form-actions"><button className="button secondary" onClick={() => setDetails(null)}>Close</button>{details.organization_id === organizationId && details.available_need > 0 && supplier && <button className="button dark" onClick={() => { setDetails(null); setOrder(details); }}>Source from supplier</button>}{details.organization_id !== organizationId && <button className="button dark" onClick={() => { setDetails(null); openOffer(details); }}>Offer stock</button>}</div>
+          </div>
+        </div>
+      )}
       {order && supplier && (
         <div className="modal-backdrop">
           <div
@@ -247,7 +261,7 @@ export function Requests() {
             aria-label="Order from supplier"
           >
             <h2>Order {order.product_name}</h2>
-            <p>Supplier: {supplier.name}. Enter the confirmed quoted price.</p>
+            <p>Supplier: {supplier.name}. Confirm the quoted price to turn this open request into a tracked supplier order.</p>
             <form className="fields" onSubmit={placeOrder}>
               <Field label="Quantity">
                 <input

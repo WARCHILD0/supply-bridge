@@ -55,3 +55,5 @@
 - 2026-11-30 - Supply-aware icons: implemented. AI-assisted drafts display an icon based on the validated catalog match; manual product changes update it immediately, and saved request/inventory cards reuse the same mapping.
 
 - Workspace onboarding prompt — implemented. New facility workspaces without stock, needs, or movements see a dismissible session prompt with direct navigation to inventory, requests, or Supply Finder.
+
+- Request detail and fulfilment — implemented. Dashboard counts route to full request cards; each request opens a detail dialog. Transfer offers show recorded unit price and estimated value before reservation. Printable labels include a handoff confirmation area for preparer, dispatch time, carrier, sender, and receiver.

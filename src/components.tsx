@@ -106,6 +106,7 @@ export interface LabelData {
   quantity: string;
   from: string;
   to: string;
+  declaredValue?: string;
 }
 
 export function RoutingLabel({ label }: { label: LabelData | null }) {
@@ -126,6 +127,15 @@ export function RoutingLabel({ label }: { label: LabelData | null }) {
         <br />
         To {label.to}
       </p>
+      {label.declaredValue && <p><b>Declared transfer value:</b> {label.declaredValue}</p>}
+      <section className="handoff-record">
+        <h3>Handoff confirmation</h3>
+        <div><span>Prepared by</span><i /></div>
+        <div><span>Pickup / dispatch date &amp; time</span><i /></div>
+        <div><span>Carrier or driver reference</span><i /></div>
+        <div><span>Sender signature</span><i /></div>
+        <div><span>Receiver signature</span><i /></div>
+      </section>
       <p>
         Verify package, batch, quantity and handling requirements before
         acceptance.
