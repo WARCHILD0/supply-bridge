@@ -1,19 +1,22 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
+from auth import current_user
 from db import database, rows
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(current_user)])
 
 @router.get("/api/state")
-def state():
+def state(user: dict = Depends(current_user)):
+    organization_id = user["organization_id"]
     with database() as connection:
-        organizations = rows(connection, "SELECT * FROM organizations ORDER BY id")
+        organizations = rows(connection, "SELECT * FROM organizations WHERE verified=1 OR id=? ORDER BY id", (organization_id,))
         products = rows(connection, "SELECT * FROM products ORDER BY category, name")
         inventory = rows(connection, """
             SELECT i.*, p.name product_name, p.category, p.unit, p.code product_code,
                    p.storage, o.name organization_name
             FROM inventory i JOIN products p ON p.id=i.product_id
-            JOIN organizations o ON o.id=i.organization_id ORDER BY i.id DESC
-        """)
+            JOIN organizations o ON o.id=i.organization_id
+            WHERE i.organization_id=? ORDER BY i.id DESC
+        """, (organization_id,))
         requests = rows(connection, """
             SELECT r.*, p.name product_name, p.category, p.unit, o.name organization_name,
                    (r.quantity-r.fulfilled-COALESCE((SELECT SUM(t.quantity) FROM transfers t
@@ -21,8 +24,9 @@ def state():
                     -COALESCE((SELECT SUM(a.quantity) FROM orders a
                      WHERE a.request_id=r.id AND a.status='placed'),0)) available_need
             FROM requests r JOIN products p ON p.id=r.product_id
-            JOIN organizations o ON o.id=r.organization_id ORDER BY r.id DESC
-        """)
+            JOIN organizations o ON o.id=r.organization_id
+            WHERE r.status='open' OR r.organization_id=? ORDER BY r.id DESC
+        """, (organization_id,))
         transfers = rows(connection, """
             SELECT t.*, r.organization_id requester_id, receiver.name receiver_name,
                    i.organization_id sender_id, sender.name sender_name, i.batch, i.expiry,
@@ -30,17 +34,26 @@ def state():
             JOIN requests r ON r.id=t.request_id JOIN inventory i ON i.id=t.inventory_id
             JOIN organizations receiver ON receiver.id=r.organization_id
             JOIN organizations sender ON sender.id=i.organization_id
-            JOIN products p ON p.id=i.product_id ORDER BY t.id DESC
-        """)
+            JOIN products p ON p.id=i.product_id
+            WHERE i.organization_id=? OR r.organization_id=? ORDER BY t.id DESC
+        """, (organization_id, organization_id))
         orders = rows(connection, """
             SELECT a.*, r.organization_id requester_id, buyer.name buyer_name,
                    supplier.name supplier_name, p.name product_name, p.unit
             FROM orders a JOIN requests r ON r.id=a.request_id
             JOIN organizations buyer ON buyer.id=r.organization_id
             JOIN organizations supplier ON supplier.id=a.supplier_id
-            JOIN products p ON p.id=r.product_id ORDER BY a.id DESC
-        """)
-        events = rows(connection, "SELECT * FROM events ORDER BY id DESC LIMIT 40")
+            JOIN products p ON p.id=r.product_id
+            WHERE a.supplier_id=? OR r.organization_id=? ORDER BY a.id DESC
+        """, (organization_id, organization_id))
+        visible_ids = {
+            "inventory": {item["id"] for item in inventory},
+            "request": {item["id"] for item in requests if item["organization_id"] == organization_id},
+            "transfer": {item["id"] for item in transfers},
+            "order": {item["id"] for item in orders},
+        }
+        events = [item for item in rows(connection, "SELECT * FROM events ORDER BY id DESC LIMIT 200")
+                  if item["reference_id"] in visible_ids.get(item["kind"], set())][:40]
     return {
         "organizations": organizations, "products": products, "inventory": inventory,
         "requests": requests, "transfers": transfers, "orders": orders,

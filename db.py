@@ -68,6 +68,17 @@ def initialize() -> None:
                 id INTEGER PRIMARY KEY, name TEXT NOT NULL, role TEXT NOT NULL,
                 verified INTEGER NOT NULL DEFAULT 0, location TEXT NOT NULL
             );
+            CREATE TABLE IF NOT EXISTS users (
+                id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE,
+                password_hash TEXT NOT NULL,
+                organization_id INTEGER NOT NULL REFERENCES organizations(id),
+                created_at TEXT NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS sessions (
+                token_hash TEXT PRIMARY KEY,
+                user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                expires_at TEXT NOT NULL
+            );
             CREATE TABLE IF NOT EXISTS products (
                 id INTEGER PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL,
                 unit TEXT NOT NULL, code TEXT NOT NULL UNIQUE, storage TEXT NOT NULL

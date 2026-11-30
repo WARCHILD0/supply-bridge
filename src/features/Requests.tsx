@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useApp } from "../context";
+import { SupplyDescription } from "../components/SupplyDescription";
+import type { SupplyDraft } from "../lib/supply-assistant";
 import {
   Empty,
   Field,
@@ -13,6 +15,9 @@ export function Requests() {
   const { data, organizationId, run } = useApp();
   const [offer, setOffer] = useState<Need | null>(null);
   const [order, setOrder] = useState<Need | null>(null);
+  const [productId, setProductId] = useState(data.products[0]?.id || 0);
+  const [quantity, setQuantity] = useState("");
+  const [neededBy, setNeededBy] = useState("");
   const own = data.requests.filter(
     (request) => request.organization_id === organizationId,
   );
@@ -35,6 +40,12 @@ export function Requests() {
     (item) => item.role === "supplier" && item.verified,
   );
 
+  function applyDraft(draft: SupplyDraft) {
+    if (draft.productId) setProductId(draft.productId);
+    if (draft.quantity) setQuantity(String(draft.quantity));
+    if (draft.neededBy) setNeededBy(draft.neededBy);
+  }
+
   async function requestItem(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
@@ -46,8 +57,11 @@ export function Requests() {
         quantity: Number(values.get("quantity")),
         needed_by: values.get("needed_by"),
       })
-    )
+    ) {
       form.reset();
+      setQuantity("");
+      setNeededBy("");
+    }
   }
 
   async function offerStock(event: FormEvent<HTMLFormElement>) {
@@ -89,14 +103,15 @@ export function Requests() {
       <div className="grid">
         <section className="panel">
           <h3>Request an item</h3>
+          <SupplyDescription mode="request" products={data.products} onDraft={applyDraft} />
           <form className="fields" onSubmit={requestItem}>
             <Field label="Item">
-              <select name="product_id">
+              <select name="product_id" value={productId} onChange={event => setProductId(Number(event.target.value))}>
                 <ProductOptions products={data.products} />
               </select>
             </Field>
             <Field label="Quantity">
-              <input name="quantity" type="number" min="1" required />
+              <input name="quantity" type="number" min="1" required value={quantity} onChange={event => setQuantity(event.target.value)} />
             </Field>
             <Field label="Needed by">
               <input
@@ -104,6 +119,8 @@ export function Requests() {
                 type="date"
                 min={new Date().toISOString().slice(0, 10)}
                 required
+                value={neededBy}
+                onChange={event => setNeededBy(event.target.value)}
               />
             </Field>
             <div className="form-actions">

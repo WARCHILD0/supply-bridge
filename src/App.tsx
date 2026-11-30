@@ -1,12 +1,22 @@
+"use client";
+
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { api, loadNetwork } from "./api";
 import { AppContext } from "./context";
 import { RoutingLabel, type LabelData } from "./components";
-import { Dashboard } from "./pages/Dashboard";
-import { Inventory } from "./pages/Inventory";
-import { Requests } from "./pages/Requests";
-import { History, Orders, Transfers } from "./pages/Movements";
+import { Dashboard } from "./features/Dashboard";
+import { Inventory } from "./features/Inventory";
+import { Requests } from "./features/Requests";
+import { History, Orders, Transfers } from "./features/Movements";
 import type { NetworkState } from "./types";
+
+interface Account {
+  name: string;
+  organization_id: number;
+  organization_name: string;
+  organization_type: "facility" | "supplier";
+}
 
 type Page =
   "overview" | "inventory" | "requests" | "transfers" | "orders" | "history";
@@ -20,8 +30,9 @@ const pages: { id: Page; label: string }[] = [
 ];
 
 export default function App() {
+  const router = useRouter();
   const [data, setData] = useState<NetworkState | null>(null);
-  const [organizationId, setOrganizationId] = useState(1);
+  const [account, setAccount] = useState<Account | null>(null);
   const [page, setPage] = useState<Page>("overview");
   const [message, setMessage] = useState<{
     text: string;
@@ -33,8 +44,19 @@ export default function App() {
     setData(await loadNetwork());
   }
   useEffect(() => {
-    refresh().catch((error) => notify(String(error), true));
+    api<Account>("/auth/me")
+      .then(async (identity) => {
+        setAccount(identity);
+        await refresh();
+      })
+      .catch(() => router.replace("/sign-in"));
   }, []);
+
+  async function signOut() {
+    await api("/auth/logout", "POST");
+    router.replace("/sign-in");
+    router.refresh();
+  }
 
   function notify(text: string, error = false) {
     setMessage({ text, error });
@@ -58,7 +80,8 @@ export default function App() {
     window.setTimeout(() => window.print(), 50);
   }
 
-  if (!data) return <div className="loading">Loading the supply network…</div>;
+  if (!data || !account) return <div className="loading">Loading your workspace…</div>;
+  const organizationId = account.organization_id;
   const organization =
     data.organizations.find((item) => item.id === organizationId) ||
     data.organizations[0];
@@ -115,17 +138,12 @@ export default function App() {
           myStock.filter((item) => item.quantity > item.reserved).length,
         ],
         [
-          "Requests you can answer",
+          "Open network needs",
           data.requests.filter(
             (request) =>
               request.organization_id !== organizationId &&
               request.status === "open" &&
-              request.available_need > 0 &&
-              myStock.some(
-                (stock) =>
-                  stock.product_id === request.product_id &&
-                  stock.quantity > stock.reserved,
-              ),
+              request.available_need > 0,
           ).length,
         ],
         [
@@ -145,42 +163,26 @@ export default function App() {
       ];
 
   return (
-    <AppContext.Provider value={{ data, organizationId, refresh, run, notify }}>
+    <AppContext.Provider value={{ data, organizationId, refresh, run, notify, navigate: setPage }}>
       <div className="shell">
         <header className="top">
           <div className="brand">
             <div className="mark">+</div>Supply Bridge
           </div>
           <div className="topright">
-            <span className="tag">DEMO NETWORK</span>
-            <select
-              aria-label="Acting as organization"
-              value={organizationId}
-              onChange={(event) =>
-                setOrganizationId(Number(event.target.value))
-              }
-            >
-              {data.organizations.map((item) => (
-                <option value={item.id} key={item.id}>
-                  {item.name}
-                  {item.role === "supplier" ? " · supplier" : ""}
-                </option>
-              ))}
-            </select>
+            <span className="workspace-name"><span className="workspace-avatar">{account.organization_name.slice(0, 1)}</span>{account.organization_name}</span>
+            <button className="signout-button" onClick={signOut}>Sign out</button>
           </div>
         </header>
-        <section className="hero">
+        <section className="hero portal-hero">
           <div>
-            <div className="eyebrow">Connected care supply</div>
+            <div className="eyebrow">{organization.name} · workspace</div>
             <h1>
-              Put available stock
+              Welcome back,
               <br />
-              <i>where it is needed.</i>
+              <i>{account.name.split(" ")[0]}.</i>
             </h1>
-            <p>
-              See demand across your network, move usable excess before it
-              expires, and source the rest from an approved supplier.
-            </p>
+            <p>Track what your team has, what the network needs, and where each movement stands.</p>
           </div>
           <button
             className="button"

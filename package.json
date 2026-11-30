@@ -1,22 +1,25 @@
 {
   "name": "supply-bridge",
   "private": true,
-  "version": "0.2.0",
-  "type": "module",
+  "version": "0.3.0",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "dev": "concurrently -k \"python -m uvicorn app:app --host 127.0.0.1 --port 8765 --reload\" \"next dev -p 3000\"",
+    "build": "next build",
+    "start": "concurrently -k \"python -m uvicorn app:app --host 127.0.0.1 --port 8765\" \"next start -p 3000\"",
+    "typecheck": "tsc --noEmit",
+    "test": "python -m unittest discover -s tests -v"
   },
   "dependencies": {
+    "firebase": "^13.4.0",
+    "next": "^16.2.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.0",
+    "concurrently": "^9.2.1",
     "typescript": "^7.0.2",
-    "vite": "^8.4.0"
+    "@types/node": "^22.0.0"
   }
 }

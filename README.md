@@ -1,36 +1,36 @@
 # Supply Bridge
 
-A local, illustrative prototype for a shared hospital and pharmacy supply network. Facilities list stock, send needs to matching holders, record a transfer, or order remaining units from a supplier. Each movement has a printable routing label and a recorded price. The interface is React and TypeScript, and the API is Python with FastAPI and SQLite.
+Supply Bridge is a local prototype for finding available medical supplies across facilities, requesting stock, recording a transfer, and ordering the unmet quantity from a supplier. The browser app is Next.js, React, and TypeScript. The API is FastAPI with SQLite.
 
-## Run
+## Run locally
 
-Requires Python 3.12 and Bun 1.3 or newer. Install dependencies and build the interface once.
+Requires Python 3.12 and Bun 1.3 or newer.
 
 ```powershell
 cd C:\Users\Hi\Documents\Work\Hackathons\supply-bridge
 python -m pip install -r requirements.txt
 bun install
-bun run build
-python -m uvicorn app:app --host 127.0.0.1 --port 8765
+bun run dev
 ```
 
-Open http://127.0.0.1:8765. The SQLite database is created automatically. Change the selected organization in the top right to demo each side of a transaction.
+Open [http://localhost:3000](http://localhost:3000). `bun run dev` runs Next.js on port 3000 and FastAPI on port 8765. Next.js forwards `/api/*` to FastAPI. The database is initialized automatically. The app is served by Next.js; there is no HTML file entry point.
 
-For frontend development, run `bun run dev` in a second terminal. Vite serves the interface and proxies `/api` to the Python server on port 8765.
+Run `bun run typecheck`, `bun run build`, and `bun run test` for checks. For a production style local process, build first and run `bun run start`.
 
-Run `bun run build` to check TypeScript and produce production assets. Run `python -m unittest discover -s tests -v` to verify the stock and supplier flows.
+The request and inventory forms include a plain-language draft assistant. It uses an explicitly labeled local parser until Firebase AI Logic and App Check are configured. See [integration-notes.md](integration-notes.md) and [.env.example](.env.example). The draft fills editable fields; it does not submit anything automatically.
 
-## Demo sequence
+## Try the product
 
-1. Choose Northside Hospital and review its open request for surgical masks.
-2. Choose Central Medical Centre, open Requests, and offer 35 boxes of its matching stock.
-3. Open Transfers, print the routing label, and mark the offer dispatched.
-4. Choose Northside Hospital, open Transfers, and confirm receipt.
-5. Create a second request for an item no facility holds, then use **Order from supplier**. Switch to Medline Demo Supplier to dispatch it and back to the hospital to receive it. Enter the delivered batch and expiry where applicable.
-6. Open History to review quantities, partners, prices, and status.
+1. Select **Create your workspace** on the landing page.
+2. Enter the organization type, name, and city. Continue to create your personal sign-in.
+3. In the portal, list an item and create a request. The network view shows open requests and available stock from other facilities.
+4. A holder can offer matching stock; dispatch and receipt advance the movement and update inventory. If network stock is unavailable, create a supplier order.
+5. Use the movement history to review quantities, prices, parties, and status.
+
+The seeded organizations provide illustrative network activity. New sign-ups are marked verified in local demo mode so the workflow can be explored. The local account's organization is fixed by its session, and API mutations reject changes to another organization.
 
 ## Data and operating limits
 
-All inventory, organizations, catalog entries, and transactions are illustrative demo records. The hackathon Health starter data has not been imported. Its capacity, staffing, waits, and spending data could support contextual analysis, but it does not contain the batch-level inventory needed for stock matching.
+All organizations, catalog entries, inventory, and transactions are illustrative. The hackathon Health starter data is not imported; it does not include the batch-level stock needed for matching. This prototype cannot prove real stock availability or reduced disposal from that data.
 
-This prototype has a role switcher for demonstration and no authentication. The supplier's verification flag is seeded, not independently vetted. No real medicine sale, transfer, payment, or shipment should use it. A live deployment would require organization identity checks, pharmacist approval, supplier agreements, stock provenance, storage and transport evidence, permitted transfer rules, recall handling, and access controls. The printable label is an internal routing reference, not a regulatory product identifier. Scanning works with a keyboard-style barcode scanner when its text matches a catalog product code. Prices are displayed in Nigerian naira as a demo assumption.
+There is no live license vetting, payment, delivery, cold-chain evidence, recall workflow, or production audit system. The routing label is an internal movement reference, not a regulatory identifier. Do not use this demo for real medicine trade or clinical decisions. Before real use, facility and supplier verification, product provenance, storage/transport controls, applicable transfer rules, access review, and operational monitoring are required.

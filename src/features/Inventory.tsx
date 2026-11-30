@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useApp } from "../context";
+import { SupplyDescription } from "../components/SupplyDescription";
+import type { SupplyDraft } from "../lib/supply-assistant";
 import {
   currency,
   Empty,
@@ -12,6 +14,10 @@ import {
 export function Inventory({ print }: { print: (label: LabelData) => void }) {
   const { data, organizationId, run } = useApp();
   const [productId, setProductId] = useState(data.products[0]?.id || 0);
+  const [quantity, setQuantity] = useState("");
+  const [batch, setBatch] = useState("");
+  const [expiry, setExpiry] = useState("");
+  const [unitPrice, setUnitPrice] = useState("");
   const mine = data.inventory.filter(
     (stock) => stock.organization_id === organizationId,
   );
@@ -28,7 +34,21 @@ export function Inventory({ print }: { print: (label: LabelData) => void }) {
       expiry: values.get("expiry") || null,
       unit_price: Number(values.get("unit_price")),
     });
-    if (saved) form.reset();
+    if (saved) {
+      form.reset();
+      setQuantity("");
+      setBatch("");
+      setExpiry("");
+      setUnitPrice("");
+    }
+  }
+
+  function applyDraft(draft: SupplyDraft) {
+    if (draft.productId) setProductId(draft.productId);
+    if (draft.quantity) setQuantity(String(draft.quantity));
+    if (draft.batch) setBatch(draft.batch);
+    if (draft.expiry) setExpiry(draft.expiry);
+    if (draft.unitPrice !== null) setUnitPrice(String(draft.unitPrice));
   }
 
   function scan(value: string) {
@@ -47,6 +67,7 @@ export function Inventory({ print }: { print: (label: LabelData) => void }) {
       <div className="grid">
         <section className="panel">
           <h3>Add stock</h3>
+          <SupplyDescription mode="stock" products={data.products} onDraft={applyDraft} />
           <form className="fields" onSubmit={submit}>
             <Field label="Scan or enter product code">
               <input
@@ -68,13 +89,15 @@ export function Inventory({ print }: { print: (label: LabelData) => void }) {
                 required
                 maxLength={80}
                 placeholder="Printed on package"
+                value={batch}
+                onChange={event => setBatch(event.target.value)}
               />
             </Field>
             <Field label="Quantity">
-              <input name="quantity" type="number" min="1" required />
+              <input name="quantity" type="number" min="1" required value={quantity} onChange={event => setQuantity(event.target.value)} />
             </Field>
             <Field label="Expiry date">
-              <input name="expiry" type="date" />
+              <input name="expiry" type="date" value={expiry} onChange={event => setExpiry(event.target.value)} />
             </Field>
             <Field label="Unit transfer price (₦)">
               <input
@@ -83,6 +106,8 @@ export function Inventory({ print }: { print: (label: LabelData) => void }) {
                 min="0"
                 step="0.01"
                 required
+                value={unitPrice}
+                onChange={event => setUnitPrice(event.target.value)}
               />
             </Field>
             <div className="form-actions">

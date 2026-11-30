@@ -1,12 +1,14 @@
 from datetime import date
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
+from auth import current_user, require_organization
 from db import actor, database, event, now, one
 from schemas import RequestInput, TransferInput
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(current_user)])
 
 @router.post("/api/requests")
-def add_request(payload: RequestInput):
+def add_request(payload: RequestInput, user: dict = Depends(current_user)):
+    require_organization(user, payload.organization_id)
     if payload.needed_by < date.today():
         raise HTTPException(400, "Need-by date has passed")
     with database(True) as connection:
@@ -22,7 +24,8 @@ def add_request(payload: RequestInput):
 
 
 @router.post("/api/requests/{request_id}/offer")
-def offer_transfer(request_id: int,payload: TransferInput):
+def offer_transfer(request_id: int,payload: TransferInput, user: dict = Depends(current_user)):
+    require_organization(user, payload.actor_id)
     with database(True) as connection:
         sender=actor(connection,payload.actor_id)
         request=one(connection,"SELECT * FROM requests WHERE id=?",(request_id,))

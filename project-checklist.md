@@ -10,6 +10,12 @@
 - [x] Replace the browser interface with React and TypeScript.
 - [x] Separate database, request schemas, and API routes by workflow.
 - [x] Add a regression check for inventory reconciliation and duplicate receipts.
+- [x] Move the browser app to Next.js App Router and remove Vite/HTML entry points.
+- [x] Add two-step organization onboarding, password sign-in, and sign-out.
+- [x] Protect API reads and mutations with session and organization checks.
+- [x] Build a focused landing page and a guided portal dashboard.
+- [x] Validate landing, onboarding, portal, sign-out, sign-in, and mobile portal in a browser.
+- [x] Add reviewed plain-language drafts for requests and stock listings with an optional Firebase AI Logic adapter.
 
 ## In Progress
 
@@ -20,9 +26,10 @@
 - [ ] Import and analyze the hackathon Health data for contextual findings.
 - [ ] Validate stock categories, transfer rules, and workflow with a hospital pharmacist.
 - [ ] Obtain real batch-level inventory for an evidence-based pilot.
+- [ ] Connect a Firebase project, register App Check, and test live structured output.
 
 ## Recommended Improvements
 
-- [ ] Add authentication, organization verification, and role-based access control.
+- [ ] Add live organization verification, finer-grained roles, rate limits, and audit retention.
 - [ ] Add cancellations, returns, rejection, recall handling, and discrepancy resolution.
 - [ ] Connect licensed suppliers and inventory systems with auditable API adapters.

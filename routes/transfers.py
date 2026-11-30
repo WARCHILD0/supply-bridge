@@ -1,11 +1,13 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
+from auth import current_user, require_organization
 from db import actor, database, event, now, one
 from schemas import ActionInput
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(current_user)])
 
 @router.post("/api/transfers/{transfer_id}/dispatch")
-def dispatch(transfer_id: int,payload: ActionInput):
+def dispatch(transfer_id: int,payload: ActionInput, user: dict = Depends(current_user)):
+    require_organization(user, payload.actor_id)
     with database(True) as connection:
         transfer=one(connection,"SELECT t.*,i.organization_id sender_id FROM transfers t JOIN inventory i ON i.id=t.inventory_id WHERE t.id=?",(transfer_id,))
         actor(connection,payload.actor_id)
@@ -17,7 +19,8 @@ def dispatch(transfer_id: int,payload: ActionInput):
 
 
 @router.post("/api/transfers/{transfer_id}/receive")
-def receive(transfer_id: int,payload: ActionInput):
+def receive(transfer_id: int,payload: ActionInput, user: dict = Depends(current_user)):
+    require_organization(user, payload.actor_id)
     with database(True) as connection:
         transfer=one(connection,"SELECT t.*,r.organization_id receiver_id,i.product_id,i.batch,i.expiry FROM transfers t JOIN requests r ON r.id=t.request_id JOIN inventory i ON i.id=t.inventory_id WHERE t.id=?",(transfer_id,))
         actor(connection,payload.actor_id)

@@ -1,5 +1,13 @@
 # Capabilities and features
 
+## Access and workspace
+
+- **Public landing** — Explains the network workflow with a direct workspace entry point. Status: implemented. Preview records are illustrative.
+- **Organization onboarding** — Collects organization type, name, and location before personal credentials. Status: implemented. Demo verification is automatic.
+- **Password sign-in and session** — Salted password hashes, server-side sessions, sign-in and sign-out. Status: implemented. Rate limiting and password reset are pending.
+- **Organization authorization** — API reads and mutations use the signed-in organization. Status: implemented. User roles within one organization are not yet modeled.
+- **Portal dashboard** — Shows network requests, first actions, and activity. Status: implemented. Activity and matches use demo records.
+
 ## Inventory
 
 - **Product catalog and scan entry** — Select a medicine or supply, or enter its demo product code. Status: implemented. Catalog is seeded.
@@ -7,6 +15,8 @@
 
 ## Network sourcing
 
+- **Plain-language request drafts** — Turns a description into editable catalog item, quantity, and date fields. Status: implemented. Local parsing works now; live Firebase AI Logic awaits project configuration and App Check registration.
+- **Plain-language stock drafts** — Fills editable item, quantity, batch, and expiry fields. Status: implemented. It cannot verify physical stock or infer a price not stated.
 - **Shared requests** — Facilities post item, quantity, and need-by date. Status: implemented. Matching holders see requests in-app.
 - **Stock offers and reservation** — Holders can offer matching stock and reserve a quantity. Status: implemented. Expiry and available quantity are checked.
 - **Supplier ordering** — Facilities place an order for unmet demand and suppliers mark dispatch. Status: implemented. Supplier catalog and actual fulfillment are illustrative.
@@ -20,10 +30,12 @@
 ## Evidence and production readiness
 
 - **Hackathon data analysis** — Contextual capacity and spending insights. Status: planned. Starter files are not imported.
-- **Live organization verification and authorization** — Status: planned. Demo organizations have seeded flags and a role switcher.
+- **Live organization verification** — Status: planned. New organizations are auto-verified only in local demo mode.
 - **Returns, recalls, discrepancy handling** — Status: planned.
 
 ## History
 
 - 2026-11-29 17:22 — Initial prototype capabilities recorded and core API flows verified.
 - 2026-11-29 18:12 — Rebuilt the interface with React and TypeScript and retained the transfer, order, label, and history flows.
+- 2026-11-30 09:47 — Migrated the interface to Next.js, added two-step onboarding and authenticated organization workspaces, and removed the Vite entry points.
+- 2026-11-30 — Added reviewed plain-language drafts and an optional Firebase AI Logic adapter for request and stock forms.

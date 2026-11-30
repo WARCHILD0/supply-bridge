@@ -1,12 +1,14 @@
 from datetime import date
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
+from auth import current_user, require_organization
 from db import actor, database, event, now, one
 from schemas import ActionInput, OrderInput, OrderReceiptInput
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(current_user)])
 
 @router.post("/api/orders/{order_id}/dispatch")
-def dispatch_order(order_id: int, payload: ActionInput):
+def dispatch_order(order_id: int, payload: ActionInput, user: dict = Depends(current_user)):
+    require_organization(user, payload.actor_id)
     with database(True) as connection:
         order = one(connection, "SELECT * FROM orders WHERE id=?", (order_id,))
         actor(connection, payload.actor_id, "supplier")
@@ -18,7 +20,8 @@ def dispatch_order(order_id: int, payload: ActionInput):
 
 
 @router.post("/api/orders")
-def place_order(payload: OrderInput):
+def place_order(payload: OrderInput, user: dict = Depends(current_user)):
+    require_organization(user, payload.actor_id)
     with database(True) as connection:
         request=one(connection,"SELECT * FROM requests WHERE id=?",(payload.request_id,))
         actor(connection,payload.actor_id)
@@ -41,7 +44,8 @@ def place_order(payload: OrderInput):
 
 
 @router.post("/api/orders/{order_id}/receive")
-def receive_order(order_id: int,payload: OrderReceiptInput):
+def receive_order(order_id: int,payload: OrderReceiptInput, user: dict = Depends(current_user)):
+    require_organization(user, payload.actor_id)
     with database(True) as connection:
         order=one(connection,"SELECT a.*,r.organization_id receiver_id,r.product_id,p.category FROM orders a JOIN requests r ON r.id=a.request_id JOIN products p ON p.id=r.product_id WHERE a.id=?",(order_id,))
         actor(connection,payload.actor_id)

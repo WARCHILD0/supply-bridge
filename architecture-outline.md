@@ -1,50 +1,37 @@
 # Architecture outline
 
-## Overview
+## Overview and goals
 
-Local FastAPI API with a React and TypeScript client built by Vite. SQLite stores facility stock, demand, transfers, and supplier orders. The browser build is served by FastAPI for the local demo.
-
-## Goals
-
-- Demonstrate shortage-to-surplus matching and a documented transfer.
-- Show supplier fulfillment when network stock is unavailable.
-- Preserve a history of quantities, prices, and movement states.
+Next.js App Router serves the TypeScript and React landing, onboarding, sign-in, and authenticated portal. FastAPI owns identity and domain workflows. SQLite stores users, sessions, organizations, products, inventory, requests, transfers, orders, and events. The goal is to demonstrate a traceable shortage-to-surplus workflow and supplier fallback.
 
 ## Non-goals
 
-- Production medicine distribution, payments, shipping, or regulatory approval.
-- Automated verification of facility licenses or supplier identity.
+Live medicine distribution, payments, delivery logistics, license verification, and regulatory product traceability are outside this local prototype.
 
-## Components
+## Major components
 
-- `app.py` composes API routers and serves the built frontend.
-- `db.py` owns database initialization, transactions, and shared data access functions.
-- `schemas.py` defines validated request contracts.
+- `src/app/` holds Next.js routes; `src/features/` contains the portal workflows. `src/api.ts` and `src/types.ts` define typed client access.
+- `next.config.ts` rewrites `/api/*` to the local FastAPI service.
+- `app.py` composes `auth.py` and domain routers. `schemas.py` validates input. `db.py` owns database initialization and transaction helpers.
 - `routes/` separates network reads, inventory, requests, transfers, and supplier orders.
-- `src/api.ts` and `src/types.ts` define typed client access to the API.
-- `src/pages/` groups product screens by user workflow. Shared UI lives in `src/components.tsx`.
-- SQLite tables hold organizations, products, inventory, requests, transfers, orders, and events.
+- `src/lib/supply-assistant.ts` provides local parsing and an optional Firebase AI Logic adapter. Both return draft fields only.
 
 ## Data flow
 
-The requester creates a need. A holder with matching catalog stock offers a quantity. The API reserves it in a write transaction. The holder records dispatch. The receiver confirms receipt, which decrements sender stock, creates a receiving inventory line, and increments fulfilled demand. A requester can order any uncommitted quantity from a seeded supplier. Supplier dispatch and receiving confirmation are separate. The receiver records the delivered batch and expiry date before it enters inventory.
+The user enrolls an organization and signs in. FastAPI issues an HttpOnly, SameSite cookie whose random token is stored as a hash. The portal loads `/api/auth/me` and `/api/state`; API dependencies authorize each protected request against the session's organization. Facilities list stock or create needs. A holder offers matching stock, which is reserved in a write transaction. Dispatch and receipt complete the movement and update inventory. Supplier orders cover unmet needs. Events record workflow changes.
 
 ## Storage model
 
-SQLite is created on startup at `supply-bridge.db`. Initial records are illustrative. Inventory is tracked by product, organization, batch, quantity, expiry, and price. Transfers and orders each keep a routing label code. The API uses SQLite write transactions for quantity commitments.
+SQLite at `supply-bridge.db` is created on startup. Inventory is scoped to organization, product, and batch and includes quantity, reservation, expiry, and price. Transfers and orders have separate states and internal routing label codes. Session tokens are hashed before storage.
 
-## Jobs and workers
+## Jobs, integrations, and adapters
 
-None. Notifications are computed for stock holders in the UI. There is no external delivery channel.
-
-## Integrations and adapters
-
-None. The product catalog uses demo codes and supports keyboard-style barcode scan input. Hackathon data integration is pending.
+No workers. The app computes network matches from current database records. Firebase AI Logic is an optional browser integration for structured drafting, protected by Firebase App Check when configured. Barcode-style product code entry works through keyboard input. Hackathon starter data import is pending.
 
 ## Security considerations
 
-The role switcher is a demonstration control. All API data is visible locally without authentication. Real use requires identity and license verification, per-organization authorization, audit trails, permitted transfer policies, product provenance, and storage evidence.
+Authentication and organization authorization are enforced server-side. Passwords use salted scrypt hashes. Cookie security flags are set for local and proxied HTTPS use. Demo enrollment automatically verifies organizations; a real deployment requires identity and license vetting, stronger roles, rate limiting, CSRF review, audit retention, and controlled onboarding. No protected data should be exposed by public endpoints.
 
 ## Operational considerations
 
-Build the TypeScript client before serving with Uvicorn. Back up the SQLite file if demo transactions need preserving. Do not expose this server as a public service. The API and client currently share one local process boundary and use no external worker or messaging service.
+`bun run dev` runs two local processes: Next.js on port 3000 and FastAPI on 8765. `bun run build` prepares the Next.js app. SQLite and in-process sessions suit a local demo, not a multi-instance deployment. Production use would need a managed database, migrations, secrets management, backups, health checks, structured logging, and monitoring.

@@ -2,6 +2,20 @@ from datetime import date
 
 from pydantic import BaseModel, Field
 
+
+class SignupInput(BaseModel):
+    name: str = Field(min_length=2, max_length=120)
+    email: str = Field(min_length=5, max_length=254, pattern=r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
+    password: str = Field(min_length=12, max_length=256)
+    organization_name: str = Field(min_length=2, max_length=160)
+    organization_type: str = Field(pattern=r"^(facility|supplier)$")
+    location: str = Field(min_length=2, max_length=160)
+
+
+class LoginInput(BaseModel):
+    email: str
+    password: str
+
 class StockInput(BaseModel):
     organization_id: int
     product_id: int

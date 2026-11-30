@@ -14,3 +14,20 @@
 - Split the Python backend into database, schema, and domain route modules while retaining the same SQLite model and API behavior.
 - Added a workflow regression test covering transfer and supplier receipt, receiver inventory, and duplicate receipt rejection.
 - Built the TypeScript client and checked its responsive interface in a browser.
+
+## 2026-11-30 09:47
+
+- Migrated the browser application to Next.js App Router and removed the Vite and standalone HTML entry points.
+- Added public landing, two-step organization onboarding, password sign-in, sign-out, and an organization-specific portal dashboard.
+- Added salted password storage, hashed session tokens, HttpOnly cookies, and server-side organization authorization on protected API routes.
+- Updated the integration test to exercise authenticated transfer and supplier order flows, including cross-organization rejection.
+- Confirmed TypeScript checking, Next.js production build, and API workflow test pass.
+- Confirmed the local browser flow through onboarding, sign-out, sign-in, and mobile portal.
+- Demo enrollment still auto-verifies organizations. Real license verification, rate limiting, and production data integration remain future work.
+
+## 2026-11-30 10:02
+
+- Added plain-language draft entry to request and inventory forms. Local parsing fills catalog item, quantity, date, and batch fields for recognizable examples; the user must review and submit.
+- Added a Firebase AI Logic adapter using structured output and App Check when configured. Model output is constrained to known catalog codes and validated before entering a form.
+- Documented Firebase setup and deployment limits in `integration-notes.md` and `.env.example`. No Firebase project is connected yet.
+- Extended browser smoke coverage to verify request and stock draft filling.
