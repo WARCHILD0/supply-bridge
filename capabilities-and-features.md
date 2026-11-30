@@ -77,3 +77,5 @@
 - 2026-11-30 - Intent-aware request navigation — implemented. Network-need actions open a fulfilment-only list; create-request actions open the request intake form.
 
 - Public scan-to-confirm story — implemented: the landing page now explains how package labels carry product and transfer details and how receiving teams scan them to verify delivery and complete the handoff.
+
+- Escrow payment story — implemented: the public landing page now explains that the requesting facility funds an accepted offer, payment remains in simulated escrow during delivery, and funds release to the sending facility only after confirmed receipt.

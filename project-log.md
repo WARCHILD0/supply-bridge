@@ -118,3 +118,7 @@
 ## 2026-11-30 13:51
 
 - Reorganized the landing page into a clear share, match, and scan workflow; added the branded package-label photograph as the final proof point with responsive explanatory content.
+
+## 2026-11-30 13:56
+
+- Expanded the public workflow story to explain offer acceptance, simulated escrow funding, receipt confirmation, and payment release to the sending facility.

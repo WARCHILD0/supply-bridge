@@ -32,8 +32,9 @@ export default function LandingPage() {
         <p>Inventory, requests, transfers and supplier orders live in one workspace. Your team sees what it owns, what others need, and where every movement stands.</p>
         <ol className="workflow-rail">
           <li><span>01</span><div><strong>Share or request</strong><p>List usable stock or tell the network exactly what your facility needs.</p></div></li>
-          <li><span>02</span><div><strong>Match and dispatch</strong><p>Review eligible nearby stock, agree the quantity and prepare the handoff.</p></div></li>
-          <li><span>03</span><div><strong>Scan and confirm</strong><p>Verify the package label on arrival and close the recorded transfer.</p></div></li>
+          <li><span>02</span><div><strong>Accept an offer</strong><p>Review eligible nearby stock, agree the quantity and accept the transfer.</p></div></li>
+          <li><span>03</span><div><strong>Fund protected escrow</strong><p>Your payment stays held while the sending facility prepares and dispatches the stock.</p></div></li>
+          <li><span>04</span><div><strong>Scan and release</strong><p>Confirm the package on arrival to complete the transfer and release payment.</p></div></li>
         </ol>
       </section>
       <section className="brand-stories" aria-label="How Supply Bridge helps">
@@ -69,14 +70,15 @@ export default function LandingPage() {
         </article>
         <article className="brand-story brand-story-scan">
           <div className="brand-story-copy">
-            <span className="section-label">SCAN. CONFIRM. COMPLETE.</span>
-            <h2>One label <em>closes the loop.</em></h2>
-            <p>Every dispatched package carries a Supply Bridge label with the medicine, quantity, batch, sending facility, receiving facility and transfer reference.</p>
-            <p>On arrival, the receiving team scans the QR code or barcode to verify the package, confirm receipt and complete the recorded handoff.</p>
-            <div className="scan-sequence" aria-label="Package confirmation sequence">
-              <span><b>01</b> Check the medicine and batch</span>
-              <span><b>02</b> Scan the package label</span>
-              <span><b>03</b> Confirm receipt and complete</span>
+            <span className="section-label">PAYMENT PROTECTION + DELIVERY PROOF</span>
+            <h2>Payment stays protected <em>until receipt.</em></h2>
+            <p>After an offer is accepted, the requesting facility funds the transfer. Supply Bridge holds the payment in simulated escrow while the stock is prepared and delivered.</p>
+            <p>The sending facility receives the funds only after the receiving team scans the package label and confirms that the correct stock has arrived.</p>
+            <div className="scan-sequence" aria-label="Escrow and receipt sequence">
+              <span><b>01</b> Offer accepted</span>
+              <span><b>02</b> Payment held in escrow</span>
+              <span><b>03</b> Recipient scans and confirms stock</span>
+              <span><b>04</b> Funds released to the sending facility</span>
             </div>
           </div>
           <div className="brand-story-media">
