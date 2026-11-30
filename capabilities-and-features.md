@@ -69,3 +69,5 @@
 - Intentional brand storytelling — implemented: the landing page now explains both excess-stock sharing and urgent sourcing with coordinated real-world imagery, operational benefits, responsive layouts, and accessible alternative text.
 
 - 2026-11-30 - Dashboard fulfilment shortcuts — implemented. Network request cards expose View request and Fulfil request actions; fulfilment carries the selected request into the existing stock and offer workflow.
+
+- 2026-11-30 - Guided transfers — implemented. Each transfer shows Offer accepted, Escrow funded, Package dispatched, and Receipt confirmed progress, with the current next stage highlighted.

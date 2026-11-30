@@ -102,3 +102,7 @@
 ## 2026-11-30 13:34
 
 - Added direct request actions to the dashboard network queue: facilities can open the full requests workspace or begin fulfilment from each visible request card. The fulfil action continues through the context-preserving stock-to-offer flow.
+
+## 2026-11-30 13:37
+
+- Added a transfer progress timeline to make escrow funding, dispatch, and receipt confirmation visible as one guided operational sequence.

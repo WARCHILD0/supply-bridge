@@ -10,7 +10,30 @@ import {
   Status,
   type LabelData,
 } from "../components";
-import type { SupplierOrder, Transfer } from "../types";
+import type { EscrowPayment, SupplierOrder, Transfer } from "../types";
+
+function TransferTimeline({ transfer, escrow }: { transfer: Transfer; escrow?: EscrowPayment }) {
+  const funded = escrow?.status === "funded" || escrow?.status === "released";
+  const dispatched = transfer.status === "dispatched" || transfer.status === "received";
+  const received = transfer.status === "received";
+  const steps = [
+    { label: "Offer accepted", complete: true },
+    { label: "Escrow funded", complete: funded },
+    { label: "Package dispatched", complete: dispatched },
+    { label: "Receipt confirmed", complete: received },
+  ];
+  const current = steps.findIndex(step => !step.complete);
+  return (
+    <ol className="transfer-timeline" aria-label="Transfer progress">
+      {steps.map((step, index) => (
+        <li className={step.complete ? "complete" : index === current ? "current" : ""} key={step.label}>
+          <span>{step.complete ? "✓" : index + 1}</span>
+          <small>{step.label}</small>
+        </li>
+      ))}
+    </ol>
+  );
+}
 
 export function Transfers({ print }: { print: (label: LabelData) => void }) {
   const { data, organizationId, run } = useApp();
@@ -63,6 +86,7 @@ export function Transfers({ print }: { print: (label: LabelData) => void }) {
                 <span>Expiry {item.expiry || "N/A"}</span>
                 {escrow && <span>Escrow {escrow.status.replace("_", " ")}</span>}
               </div>
+              <TransferTimeline transfer={item} escrow={escrow} />
               <div className="actions">
                 <button
                   className="button secondary small"

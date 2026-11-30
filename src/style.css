@@ -408,6 +408,14 @@ select:focus {
   flex-wrap: wrap;
   margin-top: 14px;
 }
+.transfer-timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 13px 0 4px; margin: 0; list-style: none; }
+.transfer-timeline li { position: relative; display: grid; gap: 5px; color: var(--color-muted); font-size: 10px; }
+.transfer-timeline li:not(:last-child)::after { content: ""; position: absolute; top: 10px; left: 23px; right: 3px; height: 1px; background: var(--color-border); }
+.transfer-timeline li span { position: relative; z-index: 1; display: grid; place-items: center; width: 21px; height: 21px; border: 1px solid var(--color-border); border-radius: 50%; background: var(--color-surface); font-size: 10px; font-weight: 800; }
+.transfer-timeline li.complete { color: var(--color-brand-strong); }
+.transfer-timeline li.complete span { border-color: var(--color-brand); background: var(--color-brand); color: var(--color-ink); }
+.transfer-timeline li.current { color: var(--color-ink); font-weight: 700; }
+.transfer-timeline li.current span { border-color: var(--color-pink); box-shadow: 0 0 0 3px #ff47a61c; }
 .notice {
   background: #fff6f1;
   border: 0;

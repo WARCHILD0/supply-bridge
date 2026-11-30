@@ -59,3 +59,5 @@ Authentication and organization authorization are enforced server-side. Password
 - The shared visual system is defined in src/style.css with restrained surface, border, radius, and accent roles; Next.js metadata serves the cropped globe mark from src/app/icon.png, while paired brand photography lives under public/brand-stories.
 
 - Dashboard network cards invoke the same context-managed fulfilment intent used by Requests and Inventory, preventing a separate or divergent fulfilment flow.
+
+- Transfer cards derive their visual progress state from existing transfer and escrow records; no duplicate workflow state is stored in the client.
