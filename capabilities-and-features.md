@@ -87,3 +87,5 @@
 - 2026-11-30 - Lagos facility onboarding — implemented. New facilities can search a practical Lagos quick-select list or enter an unlisted organization manually; selecting a listed entry pre-fills address information.
 
 - Contact enquiry capture — implemented: visitors can submit categorized enquiries, receive a reference number, and have the message stored for later review without requiring an account.
+
+- Contact page presentation — refined: the submission form is now the immediate focus with a shorter layout, followed only by workspace support and working hours.

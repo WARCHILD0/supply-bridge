@@ -142,3 +142,7 @@
 ## 2026-11-30 14:12
 
 - Implemented a functional public contact form with server-side validation, honeypot filtering, per-email rate limiting, SQLite persistence, success references, and browser-verified submission feedback.
+
+## 2026-11-30 14:20
+
+- Compacted the contact page by removing the decorative hero, General Enquiries, and Location sections; reduced form control heights and retained only Workspace Support and Working Hours beneath the form.

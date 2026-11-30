@@ -41,14 +41,13 @@ export function ContactForm() {
     <div className="contact-form-fields">
       <label>Full name<input name="name" minLength={2} maxLength={120} autoComplete="name" required /></label>
       <label>Work email<input name="email" type="email" maxLength={254} autoComplete="email" required /></label>
-      <label>Organization <span>Optional</span><input name="organization" maxLength={160} autoComplete="organization" /></label>
+      <label>Organization (optional)<input name="organization" maxLength={160} autoComplete="organization" /></label>
       <label>What can we help with?<select name="topic" defaultValue="general" required><option value="general">General enquiry</option><option value="network">Joining the network</option><option value="support">Workspace support</option><option value="partnership">Partnership</option></select></label>
     </div>
-    <label className="contact-message">Message<textarea name="message" minLength={20} maxLength={2000} rows={7} required placeholder="Tell us what you need help with…" /></label>
+    <label className="contact-message">Message<textarea name="message" minLength={20} maxLength={2000} rows={5} required placeholder="Tell us what you need help with…" /></label>
     <label className="contact-honeypot" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
     <div className="contact-form-actions">
       <button className="public-button primary" disabled={submission.status === "submitting"}>{submission.status === "submitting" ? "Sending…" : "Send message →"}</button>
-      <small>We usually review enquiries during support hours.</small>
     </div>
     {submission.status === "success" && <div className="contact-form-status success" role="status"><strong>Message received.</strong><span>Keep reference {submission.reference} for follow-up.</span></div>}
     {submission.status === "error" && <div className="contact-form-status error" role="alert">{submission.message}</div>}
