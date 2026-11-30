@@ -21,6 +21,7 @@ class SupplyWorkflowTest(unittest.TestCase):
                     "name": name, "email": f"{name.lower()}@example.test",
                     "password": "a-long-demo-password", "organization_name": name,
                     "organization_type": role, "location": "Lagos",
+                    "address": f"{len(name) + 10} Pilot Road, Lagos",
                 })
                 self.assertEqual(response.status_code, 200)
                 return client.get("/api/auth/me").json()["organization_id"]
@@ -40,6 +41,11 @@ class SupplyWorkflowTest(unittest.TestCase):
             })
             self.assertEqual(stock.status_code, 200)
             self.assertEqual(request.status_code, 200)
+            referral = receiver.post("/api/referrals", json={
+                "actor_id": receiver_id, "request_id": request.json()["id"], "inventory_id": stock.json()["id"],
+            })
+            self.assertEqual(referral.status_code, 200)
+            self.assertEqual(len(sender.get("/api/state").json()["referrals"]), 1)
             offer = sender.post(f"/api/requests/{request.json()['id']}/offer", json={
                 "actor_id": sender_id, "inventory_id": stock.json()["id"], "quantity": 20,
             })

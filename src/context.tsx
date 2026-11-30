@@ -7,7 +7,7 @@ export interface AppServices {
   refresh: () => Promise<void>;
   run: (path: string, body: object) => Promise<boolean>;
   notify: (message: string, error?: boolean) => void;
-  navigate: (page: "requests" | "inventory" | "orders" | "history") => void;
+  navigate: (page: "overview" | "finder" | "requests" | "inventory" | "transfers" | "orders" | "history") => void;
 }
 
 export const AppContext = createContext<AppServices | null>(null);

@@ -1,5 +1,6 @@
 import { useApp } from "../context";
 import { Empty, Heading, RequestCard, displayDate } from "../components";
+import { findExpiryRescue, findSources } from "../lib/supply-finder";
 
 export function Dashboard() {
   const { data, organizationId, navigate } = useApp();
@@ -8,6 +9,9 @@ export function Dashboard() {
   const networkNeeds = data.requests.filter(request => request.organization_id !== organizationId && request.status === "open" && request.available_need > 0);
   const supplier = organization?.role === "supplier";
   const openOrders = data.orders.filter(order => order.supplier_id === organizationId && order.status === "placed");
+  const ownOpenNeeds = data.requests.filter(request => request.organization_id === organizationId && request.status === "open" && request.available_need > 0);
+  const topMatch = organization && ownOpenNeeds[0] ? findSources(ownOpenNeeds[0], organization, data.inventory)[0] : undefined;
+  const expiryRescue = findExpiryRescue(organizationId, data.inventory, data.requests);
 
   if (supplier) return <>
     <Heading title="Supplier desk" description={`${organization.name} · Orders and fulfillment`} />
@@ -26,6 +30,15 @@ export function Dashboard() {
       <button className="dashboard-action primary-action" onClick={() => navigate("requests")}><span className="dashboard-action-icon">↗</span><span><strong>Request an item</strong><small>Tell the network what you need and when.</small></span><b>→</b></button>
       <button className="dashboard-action" onClick={() => navigate("inventory")}><span className="dashboard-action-icon">＋</span><span><strong>List available stock</strong><small>Make excess supplies visible to other facilities.</small></span><b>→</b></button>
     </div>
+    <section className="panel finder-summary">
+      <div>
+        <span className="section-label">SUPPLY FINDER</span>
+        <h3>{topMatch ? `A source is ready for ${ownOpenNeeds[0].product_name}` : ownOpenNeeds.length ? "Looking for an eligible source" : "Match a need in seconds"}</h3>
+        <p>{topMatch ? `${topMatch.stock.organization_name} can cover ${Math.min(topMatch.stock.quantity - topMatch.stock.reserved, ownOpenNeeds[0].available_need)} ${topMatch.stock.unit} for your open need. Review why it was ranked first.` : ownOpenNeeds.length ? "We could not find an eligible listed holder yet. Review supplier fallback and request details." : "Create a request in plain English and see safe, ranked nearby options."}</p>
+      </div>
+      <div className="finder-summary-meta"><strong>{expiryRescue.length}</strong><small>expiry rescue opportunity{expiryRescue.length === 1 ? "" : "ies"}</small></div>
+      <button className="button" onClick={() => navigate("finder")}>{ownOpenNeeds.length ? "Open Supply Finder" : "Find supply"} →</button>
+    </section>
     <div className="grid">
       <section className="panel"><div className="panel-title"><div><span className="section-label">SHARED NETWORK</span><h3>Open requests</h3></div><span className="count-chip">{networkNeeds.length}</span></div>
         {networkNeeds.length ? networkNeeds.slice(0, 3).map(request => <RequestCard key={request.id} request={request} />) : <Empty>No open requests from the network right now.</Empty>}

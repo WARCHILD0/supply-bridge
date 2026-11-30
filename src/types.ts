@@ -4,6 +4,9 @@ export interface Organization {
   role: "facility" | "supplier";
   verified: number;
   location: string;
+  address: string;
+  latitude: number | null;
+  longitude: number | null;
 }
 export interface Product {
   id: number;
@@ -29,6 +32,11 @@ export interface Stock {
   product_code: string;
   storage: string;
   organization_name: string;
+  organization_location: string;
+  organization_address: string;
+  organization_latitude: number | null;
+  organization_longitude: number | null;
+  organization_verified: number;
 }
 export interface Need {
   id: number;
@@ -84,6 +92,23 @@ export interface Activity {
   detail: string;
   created_at: string;
 }
+
+export interface Referral {
+  id: number;
+  request_id: number;
+  inventory_id: number;
+  requester_id: number;
+  holder_id: number;
+  status: "requested";
+  created_at: string;
+  product_name: string;
+  unit: string;
+  requester_name: string;
+  holder_name: string;
+  batch: string;
+  quantity: number;
+  reserved: number;
+}
 export interface NetworkState {
   organizations: Organization[];
   products: Product[];
@@ -91,6 +116,7 @@ export interface NetworkState {
   requests: Need[];
   transfers: Transfer[];
   orders: SupplierOrder[];
+  referrals: Referral[];
   events: Activity[];
   data_label: string;
 }

@@ -18,6 +18,14 @@ COOKIE_NAME = "supply_bridge_session"
 SESSION_DAYS = 7
 
 
+def simulated_coordinates(seed: str) -> tuple[float, float]:
+    """Create stable pilot coordinates around Lagos without calling a geocoding service."""
+    digest = hashlib.sha256(seed.strip().lower().encode()).digest()
+    latitude_offset = (int.from_bytes(digest[:2], "big") / 65535 - 0.5) * 0.22
+    longitude_offset = (int.from_bytes(digest[2:4], "big") / 65535 - 0.5) * 0.28
+    return round(6.5244 + latitude_offset, 5), round(3.3792 + longitude_offset, 5)
+
+
 def password_hash(password: str) -> str:
     salt = secrets.token_bytes(16)
     digest = hashlib.scrypt(password.encode(), salt=salt, n=16384, r=8, p=1)
@@ -83,9 +91,13 @@ def signup(payload: SignupInput, request: Request, response: Response):
     verified = 1 if os.getenv("SUPPLY_BRIDGE_DEMO", "1") == "1" else 0
     try:
         with database(True) as connection:
+            address = payload.address.strip()
+            latitude, longitude = simulated_coordinates(address)
             organization = connection.execute(
-                "INSERT INTO organizations(name,role,verified,location) VALUES (?,?,?,?)",
-                (payload.organization_name.strip(), payload.organization_type, verified, payload.location.strip()),
+                """INSERT INTO organizations(name,role,verified,location,address,latitude,longitude)
+                   VALUES (?,?,?,?,?,?,?)""",
+                (payload.organization_name.strip(), payload.organization_type, verified, payload.location.strip(),
+                 address, latitude, longitude),
             )
             user = connection.execute(
                 "INSERT INTO users(name,email,password_hash,organization_id,created_at) VALUES (?,?,?,?,?)",

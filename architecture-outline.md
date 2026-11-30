@@ -35,3 +35,7 @@ Authentication and organization authorization are enforced server-side. Password
 ## Operational considerations
 
 `bun run dev` runs two local processes: Next.js on port 3000 and FastAPI on 8765. `bun run build` prepares the Next.js app. SQLite and in-process sessions suit a local demo, not a multi-instance deployment. Production use would need a managed database, migrations, secrets management, backups, health checks, structured logging, and monitoring.
+
+- Visual styling is centralized in src/style.css with shared CSS custom properties for the approved five-colour palette, ink text, surfaces, borders, and interaction states.
+
+- Organization addresses are stored with deterministic simulated Lagos-area coordinates for the local pilot. Supply Finder scores verified, product-compatible stock by usable quantity, expiry, simulated distance, and price; it creates a holder referral but cannot reserve or move stock without the holder workflow.

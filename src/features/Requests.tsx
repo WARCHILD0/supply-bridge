@@ -12,7 +12,7 @@ import {
 import type { Need } from "../types";
 
 export function Requests() {
-  const { data, organizationId, run } = useApp();
+  const { data, organizationId, run, navigate } = useApp();
   const [offer, setOffer] = useState<Need | null>(null);
   const [order, setOrder] = useState<Need | null>(null);
   const [productId, setProductId] = useState<number | "">("");
@@ -62,6 +62,7 @@ export function Requests() {
       setProductId("");
       setQuantity("");
       setNeededBy("");
+      navigate("finder");
     }
   }
 

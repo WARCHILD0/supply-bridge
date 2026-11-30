@@ -41,3 +41,7 @@
 - 2026-11-30 — Added reviewed plain-language drafts and an optional Firebase AI Logic adapter for request and stock forms.
 - 2026-11-30 — Registered the Firebase web app, enabled Gemini Developer API and App Check enforcement, and stored web configuration locally.
 - 2026-11-30 — Registered the reCAPTCHA Enterprise site key and localhost debug token; verified live request and stock drafts. Unknown product matches now require manual selection, and unknown prices remain blank.
+
+- 2026-11-30 - Shared visual theme: implemented across landing, authentication, onboarding, and portal. Cream and periwinkle provide the foundation; pink marks primary actions, with blue and peach supporting accents and dark ink text.
+
+- Supply Finder — implemented. Ranks eligible listed stock for an open facility need using simulated location, availability, shelf life, verification, and price; explains each recommendation, creates a holder referral, shows supplier fallback, and surfaces eligible near-expiry stock. It is a simulation, not live routing or logistics.

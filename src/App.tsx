@@ -9,6 +9,7 @@ import { Dashboard } from "./features/Dashboard";
 import { Inventory } from "./features/Inventory";
 import { Requests } from "./features/Requests";
 import { History, Orders, Transfers } from "./features/Movements";
+import { SupplyFinder } from "./features/SupplyFinder";
 import type { NetworkState } from "./types";
 
 interface Account {
@@ -19,9 +20,10 @@ interface Account {
 }
 
 type Page =
-  "overview" | "inventory" | "requests" | "transfers" | "orders" | "history";
+  "overview" | "finder" | "inventory" | "requests" | "transfers" | "orders" | "history";
 const pages: { id: Page; label: string }[] = [
   { id: "overview", label: "Overview" },
+  { id: "finder", label: "Supply Finder" },
   { id: "inventory", label: "My inventory" },
   { id: "requests", label: "Requests" },
   { id: "transfers", label: "Transfers" },
@@ -213,6 +215,7 @@ export default function App() {
           </nav>
           <main className="content">
             {activePage === "overview" && <Dashboard />}
+            {activePage === "finder" && <SupplyFinder />}
             {activePage === "inventory" && <Inventory print={print} />}
             {activePage === "requests" && <Requests />}
             {activePage === "transfers" && <Transfers print={print} />}

@@ -133,5 +133,13 @@ async function firebaseDraft(description: string, products: Product[], mode: Dra
 export async function parseSupplyDescription(description: string, products: Product[], mode: DraftMode): Promise<SupplyDraft> {
   const text = description.trim();
   if (text.length < 8 || text.length > 1000) throw new Error("Write between 8 and 1000 characters.");
-  return firebaseConfigured ? firebaseDraft(text, products, mode) : localDraft(text, products, mode);
+  if (!firebaseConfigured) return localDraft(text, products, mode);
+  try {
+    return await firebaseDraft(text, products, mode);
+  } catch {
+    return {
+      ...localDraft(text, products, mode),
+      note: "Firebase AI is temporarily unavailable. A local draft was prepared for your review.",
+    };
+  }
 }

@@ -66,7 +66,8 @@ def initialize() -> None:
         connection.executescript("""
             CREATE TABLE IF NOT EXISTS organizations (
                 id INTEGER PRIMARY KEY, name TEXT NOT NULL, role TEXT NOT NULL,
-                verified INTEGER NOT NULL DEFAULT 0, location TEXT NOT NULL
+                verified INTEGER NOT NULL DEFAULT 0, location TEXT NOT NULL,
+                address TEXT NOT NULL DEFAULT '', latitude REAL, longitude REAL
             );
             CREATE TABLE IF NOT EXISTS users (
                 id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE,
@@ -112,15 +113,42 @@ def initialize() -> None:
                 id INTEGER PRIMARY KEY, kind TEXT NOT NULL, reference_id INTEGER NOT NULL,
                 detail TEXT NOT NULL, created_at TEXT NOT NULL
             );
+            CREATE TABLE IF NOT EXISTS referrals (
+                id INTEGER PRIMARY KEY, request_id INTEGER NOT NULL REFERENCES requests(id),
+                inventory_id INTEGER NOT NULL REFERENCES inventory(id),
+                requester_id INTEGER NOT NULL REFERENCES organizations(id),
+                holder_id INTEGER NOT NULL REFERENCES organizations(id),
+                status TEXT NOT NULL DEFAULT 'requested', created_at TEXT NOT NULL,
+                UNIQUE(request_id, inventory_id)
+            );
         """)
+        organization_columns = {row["name"] for row in connection.execute("PRAGMA table_info(organizations)")}
+        if "address" not in organization_columns:
+            connection.execute("ALTER TABLE organizations ADD COLUMN address TEXT NOT NULL DEFAULT ''")
+        if "latitude" not in organization_columns:
+            connection.execute("ALTER TABLE organizations ADD COLUMN latitude REAL")
+        if "longitude" not in organization_columns:
+            connection.execute("ALTER TABLE organizations ADD COLUMN longitude REAL")
+        demo_locations = [
+            ("14 Marina Road, Lagos Island", 6.4541, 3.3947, 1),
+            ("12 Allen Avenue, Ikeja", 6.6018, 3.3515, 2),
+            ("8 Admiralty Way, Lekki", 6.4380, 3.4725, 3),
+            ("27 Apapa-Oshodi Expressway, Ilupeju", 6.5569, 3.3668, 4),
+        ]
+        connection.executemany(
+            """UPDATE organizations SET address=?, latitude=?, longitude=?
+               WHERE id=? AND (address='' OR latitude IS NULL OR longitude IS NULL)""",
+            demo_locations,
+        )
         if connection.execute("SELECT COUNT(*) FROM organizations").fetchone()[0]:
             return
         connection.executemany(
-            "INSERT INTO organizations(id,name,role,verified,location) VALUES (?,?,?,?,?)",
-            [(1,"Northside Hospital","facility",1,"Lagos"),
-             (2,"Central Medical Centre","facility",1,"Lagos"),
-             (3,"Harbour Pharmacy","facility",1,"Lagos"),
-             (4,"Medline Demo Supplier","supplier",1,"Lagos")],
+            """INSERT INTO organizations(id,name,role,verified,location,address,latitude,longitude)
+               VALUES (?,?,?,?,?,?,?,?)""",
+            [(1,"Northside Hospital","facility",1,"Lagos","14 Marina Road, Lagos Island",6.4541,3.3947),
+             (2,"Central Medical Centre","facility",1,"Lagos","12 Allen Avenue, Ikeja",6.6018,3.3515),
+             (3,"Harbour Pharmacy","facility",1,"Lagos","8 Admiralty Way, Lekki",6.4380,3.4725),
+             (4,"Medline Demo Supplier","supplier",1,"Lagos","27 Apapa-Oshodi Expressway, Ilupeju",6.5569,3.3668)],
         )
         connection.executemany(
             "INSERT INTO products(id,name,category,unit,code,storage) VALUES (?,?,?,?,?,?)",

@@ -42,3 +42,15 @@
 ## 2026-11-30 11:32
 
 - Enabled reCAPTCHA Enterprise, registered the score-based web key with Firebase App Check, and registered a localhost debug token. Verified live Firebase AI request and stock drafts in the Next.js portal; changed draft handling to leave unknown prices blank and require an explicit product selection.
+
+## 2026-11-30 11:53
+
+- Applied the approved cream, periwinkle, pink, blue, and peach palette across landing, onboarding, sign-in, and portal styles. Centralized CSS colour tokens, added consistent focus rings and hover states, and retained distinct success/error feedback. Production build and TypeScript passed; public routes passed desktop/tablet/mobile overflow and runtime checks. Backend workflow test is blocked by existing signup changes requiring address, which its fixture omits.
+
+## 2026-11-30 11:54
+
+- Reviewed desktop and mobile screenshots. Visible text contrast checks on landing, sign-in, and onboarding found one small step number below threshold; changed it to dark violet and verified its final contrast at 7.48:1. Public route layout checks covered widths 390, 768, and 1440 pixels.
+
+## 2026-11-30 11:57
+
+- Added address-based simulated proximity, ranked Supply Finder recommendations, holder referral records, supplier fallback, expiry-rescue visibility, and resilient Firebase AI local fallback. Verified TypeScript, production build, and the authenticated workflow regression test.

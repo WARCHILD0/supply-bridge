@@ -10,6 +10,7 @@ class SignupInput(BaseModel):
     organization_name: str = Field(min_length=2, max_length=160)
     organization_type: str = Field(pattern=r"^(facility|supplier)$")
     location: str = Field(min_length=2, max_length=160)
+    address: str = Field(min_length=8, max_length=240)
 
 
 class LoginInput(BaseModel):
@@ -30,6 +31,12 @@ class RequestInput(BaseModel):
     product_id: int
     quantity: int = Field(gt=0, le=100000)
     needed_by: date
+
+
+class ReferralInput(BaseModel):
+    request_id: int
+    inventory_id: int
+    actor_id: int
 
 
 class TransferInput(BaseModel):

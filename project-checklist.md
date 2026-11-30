@@ -2,6 +2,8 @@
 
 ## Completed
 
+- [x] Add simulated address matching, Supply Finder, expiry rescue, and holder referrals.
+- [x] Apply the approved site palette with shared colour tokens and readable interaction states.
 - [x] Register a local App Check debug token and test live structured output from the portal.
 - [x] Create a score-based Web key in Google Cloud Fraud Defense and register the web app in Firebase App Check.
 - [x] Build a local stock, request, transfer, supplier order, label, and history flow.
@@ -27,6 +29,7 @@
 
 ## Pending / Next Up
 
+- [ ] Run a pharmacist-led pilot to validate matching criteria, expiry rules, and handoff workflow.
 - [ ] Import and analyze the hackathon Health data for contextual findings.
 - [ ] Validate stock categories, transfer rules, and workflow with a hospital pharmacist.
 - [ ] Obtain real batch-level inventory for an evidence-based pilot.
