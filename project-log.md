@@ -154,3 +154,7 @@
 ## 2026-11-30 14:28
 
 - Created a 50-second captions-first Supply Bridge demo video covering the problem, visible need, matched stock, branded transfer label, simulated escrow, receipt confirmation, and impact. Added editable Remotion source plus a lightweight raster export pipeline for constrained environments.
+
+## 2026-11-30 14:37
+
+- Removed the nonfinal motion-graphics demo export after review because it did not meet the required live-product demonstration standard. Live browser capture remains pending browser-control reconnection.

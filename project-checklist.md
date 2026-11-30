@@ -54,6 +54,7 @@
 
 ## Pending / Next Up
 
+- [ ] Capture and edit a live browser walkthrough of request fulfilment, simulated escrow, dispatch, and label-confirmed receipt.
 - [ ] Integrate a licensed payment provider only after payment terms, compliance, and reconciliation policy are defined.
 - [ ] Replace generated network records with verified partner organizations and live inventory feeds.
 - [ ] Run a pharmacist-led pilot to validate matching criteria, expiry rules, and handoff workflow.

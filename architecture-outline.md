@@ -73,3 +73,5 @@ Authentication and organization authorization are enforced server-side. Password
 - Public contact submissions are accepted by POST /api/contact, validated through ContactMessageInput, rate-limited per email, and stored in the contact_messages SQLite table with a new status and timestamp; email delivery remains intentionally out of scope.
 
 - The video deliverable lives in demo-output and is generated from the editable Remotion composition under video/src. A lightweight SVG-to-PNG plus FFmpeg path provides a low-storage export fallback when the full browser renderer is constrained.
+
+- The rejected static demo-video renderer was removed. The intended demonstration asset must be derived from a live application walkthrough rather than presentation-only mockups.

@@ -17,13 +17,10 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@remotion/cli": "^4.0.548",
-    "@remotion/renderer": "^4.0.548",
     "@types/node": "^22.0.0",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "concurrently": "^9.2.1",
-    "remotion": "^4.0.548",
     "typescript": "^7.0.2"
   }
 }
