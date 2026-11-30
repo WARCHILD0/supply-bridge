@@ -8,6 +8,9 @@ export interface AppServices {
   run: (path: string, body: object) => Promise<boolean>;
   notify: (message: string, error?: boolean) => void;
   navigate: (page: "overview" | "finder" | "requests" | "inventory" | "transfers" | "orders" | "history") => void;
+  requestsView: "create" | "network";
+  startRequest: () => void;
+  viewNetworkNeeds: () => void;
   fulfilmentRequest: Need | null;
   listStockForRequest: (request: Need) => void;
   openOfferForRequest: (request: Need) => void;

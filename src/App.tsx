@@ -44,6 +44,7 @@ export default function App() {
   } | null>(null);
   const [label, setLabel] = useState<LabelData | null>(null);
   const [fulfilmentRequest, setFulfilmentRequest] = useState<Need | null>(null);
+  const [requestsView, setRequestsView] = useState<"create" | "network">("create");
 
   async function refresh() {
     setData(await loadNetwork());
@@ -175,8 +176,23 @@ export default function App() {
         ],
       ];
 
+  function startRequest() {
+    setRequestsView("create");
+    setPage("requests");
+  }
+
+  function viewNetworkNeeds() {
+    setRequestsView("network");
+    setPage("requests");
+  }
+
+  function navigate(page: Page) {
+    if (page === "requests") setRequestsView("create");
+    setPage(page);
+  }
+
   return (
-    <AppContext.Provider value={{ data, organizationId, refresh, run, notify, navigate: setPage, fulfilmentRequest, listStockForRequest: request => { setFulfilmentRequest(request); setPage("inventory"); }, openOfferForRequest: request => { setFulfilmentRequest(request); setPage("requests"); }, clearFulfilmentRequest: () => setFulfilmentRequest(null) }}>
+    <AppContext.Provider value={{ data, organizationId, refresh, run, notify, navigate, requestsView, startRequest, viewNetworkNeeds, fulfilmentRequest, listStockForRequest: request => { setFulfilmentRequest(request); setPage("inventory"); }, openOfferForRequest: request => { setFulfilmentRequest(request); setRequestsView("network"); setPage("requests"); }, clearFulfilmentRequest: () => setFulfilmentRequest(null) }}>
       <div className="shell">
         <header className="top">
           <BrandLogo />
@@ -197,9 +213,9 @@ export default function App() {
           </div>
           <button
             className="button"
-            onClick={() => setPage(supplier ? "orders" : "requests")}
+            onClick={() => supplier ? setPage("orders") : viewNetworkNeeds()}
           >
-            {supplier ? "View orders" : "View open requests"} →
+            {supplier ? "View orders" : "Explore network needs"} →
           </button>
         </section>
         <section className="metrics">
@@ -208,7 +224,11 @@ export default function App() {
               type="button"
               className={`metric${destination ? " metric-button" : ""}`}
               key={title}
-              onClick={() => destination && setPage(destination)}
+              onClick={() => {
+                if (title === "Open network needs") viewNetworkNeeds();
+                else if (destination === "requests") startRequest();
+                else if (destination) setPage(destination);
+              }}
               disabled={!destination}
               aria-label={destination ? `${title}: ${value}. View details.` : undefined}
             >
@@ -223,7 +243,7 @@ export default function App() {
               <button
                 key={item.id}
                 className={`nav ${activePage === item.id ? "active" : ""}`}
-                onClick={() => setPage(item.id)}
+                onClick={() => navigate(item.id)}
               >
                 {item.label}
               </button>

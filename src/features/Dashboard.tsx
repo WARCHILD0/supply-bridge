@@ -4,7 +4,7 @@ import { Empty, Heading, RequestCard, displayDate } from "../components";
 import { findExpiryRescue, findSources } from "../lib/supply-finder";
 
 export function Dashboard() {
-  const { data, organizationId, navigate, openOfferForRequest } = useApp();
+  const { data, organizationId, navigate, startRequest, viewNetworkNeeds, openOfferForRequest } = useApp();
   const [showOnboarding, setShowOnboarding] = useState(false);
   const organization = data.organizations.find(item => item.id === organizationId);
   const stock = data.inventory.filter(item => item.organization_id === organizationId);
@@ -45,7 +45,7 @@ export function Dashboard() {
     <Heading title="Your supply desk" description={`${organization?.name || "Your team"} · Network workspace`} />
     <div className="notice">Keep stock visible, respond to needs early, and track every handoff from request to receipt.</div>
     <div className="dashboard-actions">
-      <button className="dashboard-action primary-action" onClick={() => navigate("requests")}><span className="dashboard-action-icon">↗</span><span><strong>Request an item</strong><small>Tell the network what you need and when.</small></span><b>→</b></button>
+      <button className="dashboard-action primary-action" onClick={startRequest}><span className="dashboard-action-icon">↗</span><span><strong>Request an item</strong><small>Tell the network what you need and when.</small></span><b>→</b></button>
       <button className="dashboard-action" onClick={() => navigate("inventory")}><span className="dashboard-action-icon">＋</span><span><strong>List available stock</strong><small>Make excess supplies visible to other facilities.</small></span><b>→</b></button>
     </div>
     <section className="panel finder-summary">
@@ -65,7 +65,7 @@ export function Dashboard() {
             request={request}
             action={
               <>
-                <button className="button secondary small" onClick={() => navigate("requests")}>View request</button>
+                <button className="button secondary small" onClick={viewNetworkNeeds}>View request</button>
                 <button className="button dark small" onClick={() => openOfferForRequest(request)}>Fulfil request</button>
               </>
             }

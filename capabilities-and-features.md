@@ -73,3 +73,5 @@
 - 2026-11-30 - Guided transfers — implemented. Each transfer shows Offer accepted, Escrow funded, Package dispatched, and Receipt confirmed progress, with the current next stage highlighted.
 
 - Branded scan-to-confirm delivery proof — implemented: receipt confirmation now illustrates the medicine, quantity, batch, sender, receiver, transfer reference, QR code, barcode, and scanner interaction.
+
+- 2026-11-30 - Intent-aware request navigation — implemented. Network-need actions open a fulfilment-only list; create-request actions open the request intake form.

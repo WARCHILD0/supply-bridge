@@ -14,7 +14,7 @@ import {
 import type { Need } from "../types";
 
 export function Requests() {
-  const { data, organizationId, run, navigate, fulfilmentRequest, listStockForRequest, clearFulfilmentRequest } = useApp();
+  const { data, organizationId, run, navigate, requestsView, startRequest, fulfilmentRequest, listStockForRequest, clearFulfilmentRequest } = useApp();
   const [offer, setOffer] = useState<Need | null>(null);
   const [order, setOrder] = useState<Need | null>(null);
   const [details, setDetails] = useState<Need | null>(null);
@@ -126,9 +126,25 @@ export function Requests() {
   return (
     <>
       <Heading
-        title="Requests"
-        description="Matching stock holders see each request in the network."
+        title={requestsView === "network" ? "Network needs" : "Requests"}
+        description={requestsView === "network" ? "Choose a facility need to review or fulfil with stock you have available." : "Create and manage the items your facility needs from the network."}
       />
+      {requestsView === "network" ? (
+        <>
+          <section className="panel">
+            <div className="panel-title"><div><span className="section-label">SHARED NETWORK</span><h3>Requests from other facilities</h3></div><button className="button secondary small" onClick={startRequest}>Create my request</button></div>
+            {others.length ? (
+              others.map((request) => (
+                <RequestCard
+                  key={request.id}
+                  request={request}
+                  action={<><button className="button secondary small" onClick={() => setDetails(request)}>View request</button><button className="button dark small" onClick={() => openOffer(request)}>Fulfil request</button></>}
+                />
+              ))
+            ) : <Empty>No open requests right now.</Empty>}
+          </section>
+        </>
+      ) : <>
       <div className="grid">
         <section className="panel">
           <h3>Request an item</h3>
@@ -189,6 +205,7 @@ export function Requests() {
           <Empty>No open requests right now.</Empty>
         )}
       </section>
+      </>}
       {offer && (
         <div className="modal-backdrop">
           <div

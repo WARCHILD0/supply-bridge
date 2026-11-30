@@ -2,6 +2,7 @@
 
 ## Completed
 
+- [x] Separate request creation screens from network fulfilment navigation.
 - [x] Add a branded scan-to-confirm medicine label to the delivery-proof image.
 - [x] Add a live escrow-to-receipt progress timeline to transfer cards.
 - [x] Add direct View request and Fulfil request actions to dashboard network cards.

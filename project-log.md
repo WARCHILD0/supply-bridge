@@ -110,3 +110,7 @@
 ## 2026-11-30 13:39
 
 - Upgraded the delivery-proof visual with a branded Supply Bridge medicine label containing route details, a QR code, barcode, and scanner-directed receipt confirmation cue.
+
+## 2026-11-30 13:48
+
+- Separated request creation from network fulfilment navigation. Open network needs, dashboard request views, and the portal hero now open a fulfilment-only network view; request intake appears only after an explicit create-request action.

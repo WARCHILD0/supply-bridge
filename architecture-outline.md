@@ -63,3 +63,5 @@ Authentication and organization authorization are enforced server-side. Password
 - Transfer cards derive their visual progress state from existing transfer and escrow records; no duplicate workflow state is stored in the client.
 
 - The receipt confirmation modal uses public/proof/delivery-scan-preview-branded.png as a privacy-safe workflow illustration; real confirmation remains governed by the authenticated transfer label-code endpoint rather than image content.
+
+- The app context now carries a request-view intent (create or network). Navigation resolves that intent before rendering Requests, preventing network-need actions from landing users in their own request intake form.
