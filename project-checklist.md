@@ -2,6 +2,9 @@
 
 ## Completed
 
+- [x] Seed a varied 100-organization network with stock and open requests for exploration.
+- [x] Remove the boxed backing from the account-page logo.
+- [x] Integrate the connected globe logo across public and portal headers with responsive sizing.
 - [x] Add simulated address matching, Supply Finder, expiry rescue, and holder referrals.
 - [x] Apply the approved site palette with shared colour tokens and readable interaction states.
 - [x] Register a local App Check debug token and test live structured output from the portal.
@@ -29,6 +32,7 @@
 
 ## Pending / Next Up
 
+- [ ] Replace generated network records with verified partner organizations and live inventory feeds.
 - [ ] Run a pharmacist-led pilot to validate matching criteria, expiry rules, and handoff workflow.
 - [ ] Import and analyze the hackathon Health data for contextual findings.
 - [ ] Validate stock categories, transfer rules, and workflow with a hospital pharmacist.

@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useApp } from "../context";
 import { SupplyDescription } from "../components/SupplyDescription";
+import { SelectedSupply } from "../components/SupplyIcon";
 import type { SupplyDraft } from "../lib/supply-assistant";
 import {
   Empty,
@@ -39,6 +40,7 @@ export function Requests() {
   const supplier = data.organizations.find(
     (item) => item.role === "supplier" && item.verified,
   );
+  const selectedProduct = data.products.find((product) => product.id === productId);
 
   function applyDraft(draft: SupplyDraft) {
     setProductId(draft.productId ?? "");
@@ -112,6 +114,9 @@ export function Requests() {
                 <ProductOptions products={data.products} />
               </select>
             </Field>
+            <div className="field full">
+              <SelectedSupply product={selectedProduct} />
+            </div>
             <Field label="Quantity">
               <input name="quantity" type="number" min="1" required value={quantity} onChange={event => setQuantity(event.target.value)} />
             </Field>

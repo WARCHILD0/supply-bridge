@@ -9,6 +9,7 @@ import { Dashboard } from "./features/Dashboard";
 import { Inventory } from "./features/Inventory";
 import { Requests } from "./features/Requests";
 import { History, Orders, Transfers } from "./features/Movements";
+import { BrandLogo } from "./components/BrandLogo";
 import { SupplyFinder } from "./features/SupplyFinder";
 import type { NetworkState } from "./types";
 
@@ -168,9 +169,7 @@ export default function App() {
     <AppContext.Provider value={{ data, organizationId, refresh, run, notify, navigate: setPage }}>
       <div className="shell">
         <header className="top">
-          <div className="brand">
-            <div className="mark">+</div>Supply Bridge
-          </div>
+          <BrandLogo />
           <div className="topright">
             <span className="workspace-name"><span className="workspace-avatar">{account.organization_name.slice(0, 1)}</span>{account.organization_name}</span>
             <button className="signout-button" onClick={signOut}>Sign out</button>

@@ -45,3 +45,9 @@
 - 2026-11-30 - Shared visual theme: implemented across landing, authentication, onboarding, and portal. Cream and periwinkle provide the foundation; pink marks primary actions, with blue and peach supporting accents and dark ink text.
 
 - Supply Finder — implemented. Ranks eligible listed stock for an open facility need using simulated location, availability, shelf life, verification, and price; explains each recommendation, creates a holder referral, shows supplier fallback, and surfaces eligible near-expiry stock. It is a simulation, not live routing or logistics.
+
+- 2026-11-30 - Connected globe branding: implemented on landing, sign-in, onboarding, and portal headers with responsive sizing and an accessible home link.
+
+- 2026-11-30 - Refined account-page branding: removed the cream logo backing; the transparent lockup now sits directly on periwinkle.
+
+- Explorable network — implemented. The initial data set includes more than 100 hospitals, clinics, pharmacies, laboratories, specialist centres, and suppliers, with a mix of listed inventory and open needs.

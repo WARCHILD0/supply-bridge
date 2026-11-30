@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useApp } from "../context";
 import { SupplyDescription } from "../components/SupplyDescription";
+import { SelectedSupply, SupplyIcon } from "../components/SupplyIcon";
 import type { SupplyDraft } from "../lib/supply-assistant";
 import {
   currency,
@@ -21,6 +22,7 @@ export function Inventory({ print }: { print: (label: LabelData) => void }) {
   const mine = data.inventory.filter(
     (stock) => stock.organization_id === organizationId,
   );
+  const selectedProduct = data.products.find((product) => product.id === productId);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -85,6 +87,9 @@ export function Inventory({ print }: { print: (label: LabelData) => void }) {
                 <ProductOptions products={data.products} />
               </select>
             </Field>
+            <div className="field full">
+              <SelectedSupply product={selectedProduct} />
+            </div>
             <Field label="Batch / lot">
               <input
                 name="batch"
@@ -123,10 +128,13 @@ export function Inventory({ print }: { print: (label: LabelData) => void }) {
             mine.map((stock) => (
               <div className="record" key={stock.id}>
                 <div className="record-head">
-                  <div>
+                  <div className="record-product">
+                    <SupplyIcon name={stock.product_name} category={stock.category} code={stock.product_code} />
+                    <div>
                     <h3>{stock.product_name}</h3>
                     <div className="muted">
                       {stock.label_code} · Batch {stock.batch}
+                    </div>
                     </div>
                   </div>
                   <span

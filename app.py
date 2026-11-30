@@ -4,7 +4,7 @@ from auth import router as auth_router
 from db import initialize
 from routes import inventory, network, orders, requests, transfers
 
-app = FastAPI(title="Supply Bridge demo")
+app = FastAPI(title="Supply Bridge")
 initialize()
 app.include_router(auth_router)
 for module in (network, inventory, requests, transfers, orders):

@@ -15,7 +15,7 @@ export function Dashboard() {
 
   if (supplier) return <>
     <Heading title="Supplier desk" description={`${organization.name} · Orders and fulfillment`} />
-    <div className="notice">Supplier approval and orders are illustrative in this local demo.</div>
+    <div className="notice">Review incoming orders, confirm dispatch, and keep fulfillment records current.</div>
     <div className="dashboard-actions">
       <button className="dashboard-action primary-action" onClick={() => navigate("orders")}><span className="dashboard-action-icon">↗</span><span><strong>Review incoming orders</strong><small>See requests placed with your organization.</small></span><b>→</b></button>
       <button className="dashboard-action" onClick={() => navigate("history")}><span className="dashboard-action-icon">≡</span><span><strong>View movement history</strong><small>Review the status and value of past orders.</small></span><b>→</b></button>
@@ -25,7 +25,7 @@ export function Dashboard() {
 
   return <>
     <Heading title="Your supply desk" description={`${organization?.name || "Your team"} · Network workspace`} />
-    <div className="notice">This workspace uses illustrative network records. Supplier and facility approval is simulated for the local demo.</div>
+    <div className="notice">Keep stock visible, respond to needs early, and track every handoff from request to receipt.</div>
     <div className="dashboard-actions">
       <button className="dashboard-action primary-action" onClick={() => navigate("requests")}><span className="dashboard-action-icon">↗</span><span><strong>Request an item</strong><small>Tell the network what you need and when.</small></span><b>→</b></button>
       <button className="dashboard-action" onClick={() => navigate("inventory")}><span className="dashboard-action-icon">＋</span><span><strong>List available stock</strong><small>Make excess supplies visible to other facilities.</small></span><b>→</b></button>

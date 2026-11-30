@@ -3,7 +3,7 @@ from __future__ import annotations
 import os
 import sqlite3
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from fastapi import HTTPException
@@ -58,6 +58,60 @@ def event(connection: sqlite3.Connection, kind: str, reference_id: int, detail: 
         "INSERT INTO events(kind, reference_id, detail, created_at) VALUES (?, ?, ?, ?)",
         (kind, reference_id, detail, now()),
     )
+
+
+def seed_network(connection: sqlite3.Connection) -> None:
+    """Create a varied, deterministic network so matching can be explored immediately."""
+    if connection.execute("SELECT COUNT(*) FROM organizations WHERE name LIKE 'Network %'").fetchone()[0]:
+        return
+
+    facility_types = [
+        "General Hospital", "Community Clinic", "Specialist Centre", "Maternity Hospital",
+        "Primary Care Clinic", "Medical Laboratory", "Dialysis Centre", "Children's Hospital",
+        "Teaching Hospital", "Diagnostic Centre", "Surgical Centre", "Family Health Clinic",
+        "Trauma Centre", "Orthopedic Clinic", "Eye Care Centre", "Rehabilitation Centre",
+        "Oncology Centre", "Cardiac Centre", "Women's Health Centre", "Community Pharmacy",
+    ]
+    districts = ["Ikeja", "Yaba", "Surulere", "Lekki", "Ajah", "Maryland", "Gbagada", "Agege", "Apapa", "Victoria Island"]
+    unit_prices = {1: 16.5, 2: 9.0, 3: 24.0, 4: 28.0, 5: 11.5, 6: 18.0}
+    today = date.today()
+
+    for index in range(100):
+        number = index + 1
+        district = districts[index % len(districts)]
+        facility_type = facility_types[index % len(facility_types)]
+        role = "supplier" if index % 10 == 9 else "facility"
+        name = f"Network {district} {('Supply Hub' if role == 'supplier' else facility_type)} {number:02d}"
+        latitude = round(6.5244 + (((index * 37) % 180) - 90) / 1000, 5)
+        longitude = round(3.3792 + (((index * 53) % 220) - 110) / 1000, 5)
+        organization = connection.execute(
+            """INSERT INTO organizations(name,role,verified,location,address,latitude,longitude)
+               VALUES (?,?,?,?,?,?,?)""",
+            (name, role, 1, "Lagos", f"{number * 3} Care Way, {district}, Lagos", latitude, longitude),
+        )
+        organization_id = organization.lastrowid
+
+        # Most organizations list two stock lines; each product appears across the network.
+        if index % 5 != 4:
+            for position, product_id in enumerate(((index % 6) + 1, ((index + 2) % 6) + 1)):
+                quantity = 30 + ((index * 17 + position * 11) % 170)
+                expiry = None if product_id in (3, 4) else (today + timedelta(days=45 + ((index * 13) % 390))).isoformat()
+                connection.execute(
+                    """INSERT INTO inventory(organization_id,product_id,batch,quantity,expiry,unit_price,label_code,created_at)
+                       VALUES (?,?,?,?,?,?,?,?)""",
+                    (organization_id, product_id, f"NW-{number:03d}-{position + 1}", quantity, expiry,
+                     unit_prices[product_id], f"SB-NET-{number:03d}-{position + 1}", now()),
+                )
+
+        # A separate group keeps open needs in the network so Finder and Requests are populated.
+        if index % 3 == 0 or index % 7 == 0:
+            product_id = ((index + 1) % 6) + 1
+            connection.execute(
+                """INSERT INTO requests(organization_id,product_id,quantity,needed_by,created_at)
+                   VALUES (?,?,?,?,?)""",
+                (organization_id, product_id, 20 + ((index * 9) % 90),
+                 (today + timedelta(days=4 + (index % 18))).isoformat(), now()),
+            )
 
 
 def initialize() -> None:
@@ -140,33 +194,33 @@ def initialize() -> None:
                WHERE id=? AND (address='' OR latitude IS NULL OR longitude IS NULL)""",
             demo_locations,
         )
-        if connection.execute("SELECT COUNT(*) FROM organizations").fetchone()[0]:
-            return
-        connection.executemany(
-            """INSERT INTO organizations(id,name,role,verified,location,address,latitude,longitude)
-               VALUES (?,?,?,?,?,?,?,?)""",
-            [(1,"Northside Hospital","facility",1,"Lagos","14 Marina Road, Lagos Island",6.4541,3.3947),
-             (2,"Central Medical Centre","facility",1,"Lagos","12 Allen Avenue, Ikeja",6.6018,3.3515),
-             (3,"Harbour Pharmacy","facility",1,"Lagos","8 Admiralty Way, Lekki",6.4380,3.4725),
-             (4,"Medline Demo Supplier","supplier",1,"Lagos","27 Apapa-Oshodi Expressway, Ilupeju",6.5569,3.3668)],
-        )
-        connection.executemany(
-            "INSERT INTO products(id,name,category,unit,code,storage) VALUES (?,?,?,?,?,?)",
-            [(1,"Surgical masks","Supply","box","SUP-MASK-50","Dry room"),
-             (2,"Sterile gauze","Supply","pack","SUP-GAUZE-10","Dry room"),
-             (3,"Bed linen","Supply","set","SUP-LINEN-01","Dry room"),
-             (4,"Surgical scrubs","Supply","set","SUP-SCRUB-01","Dry room"),
-             (5,"Paracetamol 500 mg","Medicine","pack","MED-PARA-500","Dry room"),
-             (6,"Amoxicillin 500 mg","Medicine","pack","MED-AMOX-500","Dry room")],
-        )
-        connection.executemany(
-            "INSERT INTO inventory(organization_id,product_id,batch,quantity,expiry,unit_price,label_code,created_at) VALUES (?,?,?,?,?,?,?,?)",
-            [(2,1,"SM-2608",120,"2027-08-31",16.50,"SB-STK-0001",now()),
-             (3,2,"GZ-2702",85,"2027-02-28",9.00,"SB-STK-0002",now()),
-             (2,5,"PM-2706",70,"2027-06-30",11.50,"SB-STK-0003",now()),
-             (1,3,"LN-2609",30,None,24.00,"SB-STK-0004",now())],
-        )
-        connection.execute(
-            "INSERT INTO requests(organization_id,product_id,quantity,needed_by,created_at) VALUES (?,?,?,?,?)",
-            (1,1,35,"2026-12-03",now()),
-        )
+        if not connection.execute("SELECT COUNT(*) FROM organizations").fetchone()[0]:
+            connection.executemany(
+                """INSERT INTO organizations(id,name,role,verified,location,address,latitude,longitude)
+                   VALUES (?,?,?,?,?,?,?,?)""",
+                [(1,"Northside Hospital","facility",1,"Lagos","14 Marina Road, Lagos Island",6.4541,3.3947),
+                 (2,"Central Medical Centre","facility",1,"Lagos","12 Allen Avenue, Ikeja",6.6018,3.3515),
+                 (3,"Harbour Pharmacy","facility",1,"Lagos","8 Admiralty Way, Lekki",6.4380,3.4725),
+                 (4,"Medline Supplier","supplier",1,"Lagos","27 Apapa-Oshodi Expressway, Ilupeju",6.5569,3.3668)],
+            )
+            connection.executemany(
+                "INSERT INTO products(id,name,category,unit,code,storage) VALUES (?,?,?,?,?,?)",
+                [(1,"Surgical masks","Supply","box","SUP-MASK-50","Dry room"),
+                 (2,"Sterile gauze","Supply","pack","SUP-GAUZE-10","Dry room"),
+                 (3,"Bed linen","Supply","set","SUP-LINEN-01","Dry room"),
+                 (4,"Surgical scrubs","Supply","set","SUP-SCRUB-01","Dry room"),
+                 (5,"Paracetamol 500 mg","Medicine","pack","MED-PARA-500","Dry room"),
+                 (6,"Amoxicillin 500 mg","Medicine","pack","MED-AMOX-500","Dry room")],
+            )
+            connection.executemany(
+                "INSERT INTO inventory(organization_id,product_id,batch,quantity,expiry,unit_price,label_code,created_at) VALUES (?,?,?,?,?,?,?,?)",
+                [(2,1,"SM-2608",120,"2027-08-31",16.50,"SB-STK-0001",now()),
+                 (3,2,"GZ-2702",85,"2027-02-28",9.00,"SB-STK-0002",now()),
+                 (2,5,"PM-2706",70,"2027-06-30",11.50,"SB-STK-0003",now()),
+                 (1,3,"LN-2609",30,None,24.00,"SB-STK-0004",now())],
+            )
+            connection.execute(
+                "INSERT INTO requests(organization_id,product_id,quantity,needed_by,created_at) VALUES (?,?,?,?,?)",
+                (1,1,35,"2026-12-03",now()),
+            )
+        seed_network(connection)

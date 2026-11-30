@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { Need, Product } from "./types";
+import { SupplyIcon } from "./components/SupplyIcon";
 
 export const currency = (amount: number) =>
   new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN" }).format(
@@ -74,10 +75,13 @@ export function RequestCard({
   return (
     <div className="record">
       <div className="record-head">
-        <div>
+        <div className="record-product">
+          <SupplyIcon name={request.product_name} category={request.category} />
+          <div>
           <h3>{request.product_name}</h3>
           <div className="muted">
             Request #{request.id} · {request.organization_name}
+          </div>
           </div>
         </div>
         <Status value={request.status} />

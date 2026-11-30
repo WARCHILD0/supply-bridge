@@ -56,7 +56,7 @@ export function findSources(request: Need, requester: Organization, inventory: S
       const score = Math.round(coverageScore + distanceScore + shelfScore + (stock.organization_verified ? 15 : 0));
       const reasons = [
         available >= request.available_need ? `Can cover all ${request.available_need} ${request.unit}` : `Can cover ${available} of ${request.available_need} ${request.unit}`,
-        proximity === null ? "Pilot distance unavailable" : `${proximity} km away in the pilot map`,
+        proximity === null ? "Distance unavailable" : `${proximity} km away`,
         stock.expiry ? `${shelfLifeDays} days of shelf life remaining` : "No expiry date recorded",
       ];
       return { stock, distanceKm: proximity, score, fulfilment, shelfLifeDays, reasons };

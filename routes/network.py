@@ -94,5 +94,5 @@ def state(user: dict = Depends(current_user)):
         "organizations": organizations, "products": products, "inventory": inventory,
         "requests": requests, "transfers": transfers, "orders": orders, "referrals": referrals,
         "events": events,
-        "data_label": "Inventory and transactions are illustrative demo records; hackathon data is not imported.",
+        "data_label": "Supply Bridge network records",
     }

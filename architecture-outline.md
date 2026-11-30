@@ -39,3 +39,7 @@ Authentication and organization authorization are enforced server-side. Password
 - Visual styling is centralized in src/style.css with shared CSS custom properties for the approved five-colour palette, ink text, surfaces, borders, and interaction states.
 
 - Organization addresses are stored with deterministic simulated Lagos-area coordinates for the local pilot. Supply Finder scores verified, product-compatible stock by usable quantity, expiry, simulated distance, and price; it creates a holder referral but cannot reserve or move stock without the holder workflow.
+
+- src/components/BrandLogo.tsx owns the shared home-linked brand lockup. The transparent source asset lives in public/brand and is served through Next.js image optimization with explicit dimensions and responsive sizes.
+
+- Startup seeds a deterministic simulated network only when it is missing. It contains 100 varied organizations, repeatable stock records, and open needs so Supply Finder can be explored without manual setup.

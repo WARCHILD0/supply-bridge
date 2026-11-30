@@ -39,7 +39,7 @@ def place_order(payload: OrderInput, user: dict = Depends(current_user)):
         order_id=cursor.lastrowid
         code=f"SB-ORD-{order_id:06d}"
         connection.execute("UPDATE orders SET label_code=? WHERE id=?",(code,order_id))
-        event(connection,"order",order_id,"Order placed with verified demo supplier")
+        event(connection,"order",order_id,"Order placed with verified supplier")
     return {"id":order_id,"label_code":code}
 
 

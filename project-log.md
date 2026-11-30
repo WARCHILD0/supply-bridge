@@ -54,3 +54,15 @@
 ## 2026-11-30 11:57
 
 - Added address-based simulated proximity, ranked Supply Finder recommendations, holder referral records, supplier fallback, expiry-rescue visibility, and resilient Firebase AI local fallback. Verified TypeScript, production build, and the authenticated workflow regression test.
+
+## 2026-11-30 12:08
+
+- Added the generated transparent globe-and-wordmark logo at public/brand/supplybridge-logo.png and a shared BrandLogo component using Next.js image optimization. Replaced header branding on landing, onboarding, sign-in, and the portal. Added responsive sizing and a cream backing on account panels. Production build, TypeScript, and backend workflow tests passed. Browser checks confirmed image loading and no horizontal overflow on public routes at 320, 390, 768, and 1440 pixels; reviewed desktop and mobile screenshots.
+
+## 2026-11-30 12:18
+
+- Removed the cream backing and padding from the logo on sign-in and onboarding panels so the transparent asset sits directly on the purple background.
+
+## 2026-11-30 12:28
+
+- Polished public and portal copy, removed prototype language from the user experience, and seeded a varied network of 100 organizations with hospitals, clinics, pharmacies, laboratories, specialist centres, suppliers, stock, and open requests for realistic exploration.
