@@ -2,6 +2,7 @@
 
 ## Completed
 
+- [x] Make public navigation and account actions visibly clickable.
 - [x] Compact the contact page and remove redundant contact sections.
 - [x] Add a working contact form that stores validated enquiries for later review.
 - [x] Add a searchable Lagos facility directory with address autofill to sign-up.

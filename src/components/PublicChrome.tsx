@@ -10,8 +10,8 @@ export function PublicHeader() {
       <Link href="/faq">FAQ</Link>
     </nav>
     <nav className="public-account-nav" aria-label="Account">
-      <Link className="text-link" href="/sign-in">Sign in</Link>
-      <Link className="public-button outline" href="/join">Join the network <span aria-hidden>↗</span></Link>
+      <Link className="public-button nav-secondary" href="/sign-in">Sign in</Link>
+      <Link className="public-button nav-primary" href="/join">Join the network <span aria-hidden>↗</span></Link>
     </nav>
   </header>;
 }

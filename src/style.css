@@ -638,10 +638,11 @@ select:focus {
   align-items: center;
 }
 .public-header { height: 94px; }
-.public-header nav { display: flex; align-items: center; gap: 25px; }
-.public-primary-nav a { color: var(--color-muted); text-decoration: none; font-size: 12px; font-weight: 600; }
-.public-primary-nav a:hover { color: var(--color-brand-strong); }
-.public-account-nav { justify-self: end; }
+.public-header nav { display: flex; align-items: center; }
+.public-primary-nav { gap: 3px; padding: 4px; border: 1px solid var(--color-border-subtle); border-radius: 12px; background: var(--color-surface); }
+.public-primary-nav a { min-width: 66px; padding: 9px 13px; border-radius: 8px; color: var(--color-brand-strong); text-align: center; text-decoration: none; font-size: 12px; font-weight: 700; }
+.public-primary-nav a:hover { background: var(--color-brand-soft); }
+.public-account-nav { justify-self: end; gap: 9px; }
 /* Shared transparent globe logo, sized independently of the page layout. */
 .brand-logo-link { display: inline-flex; flex-shrink: 0; align-items: center; border-radius: 10px; }
 .brand-logo { display: block; width: 234px; max-width: 100%; height: auto; }
@@ -664,6 +665,10 @@ select:focus {
 .public-button.primary { color: var(--color-ink); background: var(--color-pink); }
 .public-button.primary:hover { background: var(--color-pink-hover); }
 .public-button.outline { color: var(--color-ink); border-color: var(--color-border); background: transparent; }
+.public-button.nav-secondary { min-height: 43px; color: var(--color-brand-strong); border-color: var(--color-border); background: var(--color-surface); }
+.public-button.nav-secondary:hover { border-color: var(--color-brand-strong); background: var(--color-brand-soft); }
+.public-button.nav-primary { min-height: 43px; color: var(--color-ink); border-color: var(--color-pink); background: var(--color-pink); }
+.public-button.nav-primary:hover { border-color: var(--color-pink-hover); background: var(--color-pink-hover); }
 .public-button:disabled { opacity: .55; cursor: wait; }
 .text-link,.plain-link { color: var(--color-ink); text-decoration: none; font-weight: 600; font-size: 13px; }
 .text-link:hover,.plain-link:hover { text-decoration: underline; }
@@ -882,6 +887,7 @@ select:focus {
   .public-header { height: 88px; }
   .public-header .brand-logo { width: clamp(132px, 44vw, 184px); }
   .public-header .public-button { font-size: 11px; gap: 6px; padding: 0 9px; }
+  .public-header .nav-secondary { display: none; }
   .auth-header .brand-logo { width: 190px; }
   .top .brand-logo { width: 150px; }
   .top .topright { display: grid; justify-items: end; gap: 8px; }

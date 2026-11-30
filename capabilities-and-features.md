@@ -89,3 +89,5 @@
 - Contact enquiry capture — implemented: visitors can submit categorized enquiries, receive a reference number, and have the message stored for later review without requiring an account.
 
 - Contact page presentation — refined: the submission form is now the immediate focus with a shorter layout, followed only by workspace support and working hours.
+
+- Public navigation — refined: primary informational links and account actions now use distinct button treatments with clear hover and keyboard-focus feedback.
