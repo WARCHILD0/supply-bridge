@@ -4,7 +4,7 @@ import { Empty, Heading, RequestCard, displayDate } from "../components";
 import { findExpiryRescue, findSources } from "../lib/supply-finder";
 
 export function Dashboard() {
-  const { data, organizationId, navigate } = useApp();
+  const { data, organizationId, navigate, openOfferForRequest } = useApp();
   const [showOnboarding, setShowOnboarding] = useState(false);
   const organization = data.organizations.find(item => item.id === organizationId);
   const stock = data.inventory.filter(item => item.organization_id === organizationId);
@@ -59,7 +59,18 @@ export function Dashboard() {
     </section>
     <div className="grid">
       <section className="panel"><div className="panel-title"><div><span className="section-label">SHARED NETWORK</span><h3>Open requests</h3></div><span className="count-chip">{networkNeeds.length}</span></div>
-        {networkNeeds.length ? networkNeeds.slice(0, 3).map(request => <RequestCard key={request.id} request={request} />) : <Empty>No open requests from the network right now.</Empty>}
+        {networkNeeds.length ? networkNeeds.slice(0, 3).map(request => (
+          <RequestCard
+            key={request.id}
+            request={request}
+            action={
+              <>
+                <button className="button secondary small" onClick={() => navigate("requests")}>View request</button>
+                <button className="button dark small" onClick={() => openOfferForRequest(request)}>Fulfil request</button>
+              </>
+            }
+          />
+        )) : <Empty>No open requests from the network right now.</Empty>}
         {networkNeeds.length > 3 && <button className="inline-link" onClick={() => navigate("requests")}>View all requests →</button>}
       </section>
       <section className="panel"><div className="panel-title"><div><span className="section-label">YOUR WORKSPACE</span><h3>Recent activity</h3></div></div>

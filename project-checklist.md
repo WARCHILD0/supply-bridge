@@ -2,6 +2,7 @@
 
 ## Completed
 
+- [x] Add direct View request and Fulfil request actions to dashboard network cards.
 - [x] Unify the public and portal visual system and add intentional brand storytelling.
 - [x] Add Supply Bridge branding to printable transfer labels.
 - [x] Add coordinated brand-story assets and align offer copy with the escrow lifecycle.

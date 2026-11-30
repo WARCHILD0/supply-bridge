@@ -67,3 +67,5 @@
 - 2026-11-30 - Branded transfer labels — implemented. Printed labels display the Supply Bridge logo and transfer type while preserving the scannable label code and handoff record.
 
 - Intentional brand storytelling — implemented: the landing page now explains both excess-stock sharing and urgent sourcing with coordinated real-world imagery, operational benefits, responsive layouts, and accessible alternative text.
+
+- 2026-11-30 - Dashboard fulfilment shortcuts — implemented. Network request cards expose View request and Fulfil request actions; fulfilment carries the selected request into the existing stock and offer workflow.

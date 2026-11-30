@@ -98,3 +98,7 @@
 ## 2026-11-30 13:27
 
 - Unified the public site, authentication screens, and operations portal around a restrained surface hierarchy; added paired surplus-dispatch and urgent-receipt brand stories, a globe favicon, and responsive navigation refinements.
+
+## 2026-11-30 13:34
+
+- Added direct request actions to the dashboard network queue: facilities can open the full requests workspace or begin fulfilment from each visible request card. The fulfil action continues through the context-preserving stock-to-offer flow.
