@@ -1,5 +1,5 @@
 import { createContext, useContext } from "react";
-import type { NetworkState } from "./types";
+import type { Need, NetworkState } from "./types";
 
 export interface AppServices {
   data: NetworkState;
@@ -8,6 +8,10 @@ export interface AppServices {
   run: (path: string, body: object) => Promise<boolean>;
   notify: (message: string, error?: boolean) => void;
   navigate: (page: "overview" | "finder" | "requests" | "inventory" | "transfers" | "orders" | "history") => void;
+  fulfilmentRequest: Need | null;
+  listStockForRequest: (request: Need) => void;
+  openOfferForRequest: (request: Need) => void;
+  clearFulfilmentRequest: () => void;
 }
 
 export const AppContext = createContext<AppServices | null>(null);

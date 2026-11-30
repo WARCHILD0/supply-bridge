@@ -11,7 +11,7 @@ import { Requests } from "./features/Requests";
 import { History, Orders, Transfers } from "./features/Movements";
 import { BrandLogo } from "./components/BrandLogo";
 import { SupplyFinder } from "./features/SupplyFinder";
-import type { NetworkState } from "./types";
+import type { Need, NetworkState } from "./types";
 
 interface Account {
   name: string;
@@ -43,6 +43,7 @@ export default function App() {
     error: boolean;
   } | null>(null);
   const [label, setLabel] = useState<LabelData | null>(null);
+  const [fulfilmentRequest, setFulfilmentRequest] = useState<Need | null>(null);
 
   async function refresh() {
     setData(await loadNetwork());
@@ -175,7 +176,7 @@ export default function App() {
       ];
 
   return (
-    <AppContext.Provider value={{ data, organizationId, refresh, run, notify, navigate: setPage }}>
+    <AppContext.Provider value={{ data, organizationId, refresh, run, notify, navigate: setPage, fulfilmentRequest, listStockForRequest: request => { setFulfilmentRequest(request); setPage("inventory"); }, openOfferForRequest: request => { setFulfilmentRequest(request); setPage("requests"); }, clearFulfilmentRequest: () => setFulfilmentRequest(null) }}>
       <div className="shell">
         <header className="top">
           <BrandLogo />

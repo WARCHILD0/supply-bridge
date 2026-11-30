@@ -442,6 +442,24 @@ select:focus {
 .offer-value span { font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 .offer-value strong { font-size: 15px; }
 .offer-value small { color: var(--color-muted); line-height: 1.35; }
+.workflow-notice { margin-bottom: 17px; }
+.inventory-matches { margin-bottom: 17px; background: var(--color-brand-soft); }
+.compact-record { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.compact-record+.compact-record { margin-top: 10px; }
+.compact-record .muted { margin-top: 4px; font-size: 12px; }
+.payment-sheet { position: relative; max-width: 490px; }
+.payment-sheet h2,.receipt-sheet h2 { margin-top: 7px; }
+.saved-card { display: grid; gap: 15px; margin: 20px 0 13px; padding: 19px; border-radius: 15px; background: linear-gradient(135deg, var(--color-brand-strong), var(--color-brand)); color: white; min-height: 128px; }
+.saved-card>div { display: flex; justify-content: space-between; align-items: start; }
+.saved-card span { padding: 4px 6px; border-radius: 5px; background: #ffffff28; font-size: 10px; font-weight: 800; letter-spacing: .1em; }
+.saved-card b { font-size: 17px; letter-spacing: .08em; }
+.saved-card small { align-self: end; color: #fff; font-size: 11px; }
+.payment-total { display: flex; justify-content: space-between; align-items: center; margin: 0 0 19px; padding: 13px 0; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
+.payment-total span { color: var(--color-muted); font-size: 12px; }
+.payment-total strong { font: normal 27px "Instrument Serif",serif; }
+.simulation-note { display: block; margin-top: 14px; color: var(--color-muted); font-size: 10px; text-align: center; }
+.receipt-sheet { position: relative; max-width: 560px; }
+.receipt-photo { display: block; width: 100%; height: 185px; margin: 18px 0; border-radius: 12px; object-fit: cover; border: 1px solid var(--color-border); }
 .dialog-close { position: absolute; top: 14px; right: 15px; width: 32px; height: 32px; border: 0; border-radius: 9px; background: transparent; color: var(--color-muted); font-size: 24px; line-height: 1; }
 .dialog-close:hover { background: var(--color-brand-soft); color: var(--color-brand-strong); }
 .request-detail { position: relative; }
@@ -783,6 +801,7 @@ select:focus {
 @media (max-width: 600px) {
   .onboarding-prompt { padding: 26px 19px 20px; }
   .onboarding-prompt h2 { padding-right: 22px; font-size: 33px; }
+  .compact-record { align-items: start; flex-direction: column; }
 }
 
 .loading {

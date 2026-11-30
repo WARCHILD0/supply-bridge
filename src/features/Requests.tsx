@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useApp } from "../context";
 import { SupplyDescription } from "../components/SupplyDescription";
 import { SelectedSupply } from "../components/SupplyIcon";
@@ -14,7 +14,7 @@ import {
 import type { Need } from "../types";
 
 export function Requests() {
-  const { data, organizationId, run, navigate } = useApp();
+  const { data, organizationId, run, navigate, fulfilmentRequest, listStockForRequest, clearFulfilmentRequest } = useApp();
   const [offer, setOffer] = useState<Need | null>(null);
   const [order, setOrder] = useState<Need | null>(null);
   const [details, setDetails] = useState<Need | null>(null);
@@ -55,6 +55,15 @@ export function Requests() {
     setOfferInventoryId(firstEligibleStock?.id ?? null);
     setOfferQuantity(firstEligibleStock ? String(Math.min(firstEligibleStock.quantity - firstEligibleStock.reserved, request.available_need)) : "");
   }
+
+  useEffect(() => {
+    if (!fulfilmentRequest || fulfilmentRequest.organization_id === organizationId) return;
+    const hasEligibleStock = data.inventory.some(item => item.organization_id === organizationId && item.product_id === fulfilmentRequest.product_id && item.quantity > item.reserved && (!item.expiry || item.expiry >= fulfilmentRequest.needed_by));
+    if (hasEligibleStock) {
+      openOffer(fulfilmentRequest);
+      clearFulfilmentRequest();
+    }
+  }, [fulfilmentRequest, data.inventory, organizationId]);
 
   function applyDraft(draft: SupplyDraft) {
     setProductId(draft.productId ?? "");
@@ -226,15 +235,8 @@ export function Requests() {
               </form>
             ) : (
               <>
-                <Empty>
-                  List matching stock first, then return to this request.
-                </Empty>
-                <button
-                  className="button secondary"
-                  onClick={() => setOffer(null)}
-                >
-                  Close
-                </button>
+                <Empty>List this product now and we will bring you back here ready to offer it.</Empty>
+                <div className="form-actions"><button className="button secondary" onClick={() => { setOffer(null); listStockForRequest(offer); }}>Add matching stock</button><button className="button secondary" onClick={() => setOffer(null)}>Cancel</button></div>
               </>
             )}
           </div>

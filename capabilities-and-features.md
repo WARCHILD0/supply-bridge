@@ -59,3 +59,5 @@
 - Request detail and fulfilment — implemented. Dashboard counts route to full request cards; each request opens a detail dialog. Transfer offers show recorded unit price and estimated value before reservation. Printable labels include a handoff confirmation area for preparer, dispatch time, carrier, sender, and receiver.
 
 - Simulated escrow — implemented. The recipient funds a recorded transfer amount before dispatch. A recipient scans the Supply Bridge transfer label on receipt; the app reconciles inventory and marks the simulated escrow released. It does not connect to real payment rails.
+
+- Seamless fulfilment — implemented. Stock can be added directly from an unavailable offer and the user returns to that offer. Inventory surfaces matching network needs with one-step offer actions. Simulated escrow uses a saved-card presentation and a delivery-proof receipt screen.

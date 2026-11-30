@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useApp } from "../context";
 import { SupplyDescription } from "../components/SupplyDescription";
 import { SelectedSupply, SupplyIcon } from "../components/SupplyIcon";
@@ -13,7 +13,7 @@ import {
 } from "../components";
 
 export function Inventory({ print }: { print: (label: LabelData) => void }) {
-  const { data, organizationId, run } = useApp();
+  const { data, organizationId, run, fulfilmentRequest, openOfferForRequest } = useApp();
   const [productId, setProductId] = useState<number | "">("");
   const [quantity, setQuantity] = useState("");
   const [batch, setBatch] = useState("");
@@ -23,6 +23,14 @@ export function Inventory({ print }: { print: (label: LabelData) => void }) {
     (stock) => stock.organization_id === organizationId,
   );
   const selectedProduct = data.products.find((product) => product.id === productId);
+  const matchingNeeds = useMemo(() => data.requests.filter(request => request.organization_id !== organizationId && request.status === "open" && request.available_need > 0 && mine.some(stock => stock.product_id === request.product_id && stock.quantity > stock.reserved && (!stock.expiry || stock.expiry >= request.needed_by))), [data.requests, mine, organizationId]);
+
+  useEffect(() => {
+    if (fulfilmentRequest) {
+      setProductId(fulfilmentRequest.product_id);
+      setQuantity(String(fulfilmentRequest.available_need));
+    }
+  }, [fulfilmentRequest]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -43,6 +51,7 @@ export function Inventory({ print }: { print: (label: LabelData) => void }) {
       setBatch("");
       setExpiry("");
       setUnitPrice("");
+      if (fulfilmentRequest) openOfferForRequest(fulfilmentRequest);
     }
   }
 
@@ -67,6 +76,8 @@ export function Inventory({ print }: { print: (label: LabelData) => void }) {
         title="My inventory"
         description="List available stock using its product code or product name."
       />
+      {fulfilmentRequest && <div className="notice workflow-notice"><strong>Ready to fulfil {fulfilmentRequest.organization_name}'s request.</strong> The item and recommended quantity are filled in below. Save this stock line and you will return to the offer.</div>}
+      {matchingNeeds.length > 0 && <section className="panel inventory-matches"><div className="panel-title"><div><span className="section-label">READY TO OFFER</span><h3>Network needs your stock can fulfil</h3></div><span className="count-chip">{matchingNeeds.length}</span></div>{matchingNeeds.slice(0, 3).map(request => <div className="record compact-record" key={request.id}><div><strong>{request.product_name}</strong><div className="muted">{request.organization_name} · {request.available_need} {request.unit} needed by {request.needed_by}</div></div><button className="button dark small" onClick={() => openOfferForRequest(request)}>Offer stock →</button></div>)}</section>}
       <div className="grid">
         <section className="panel">
           <h3>Add stock</h3>

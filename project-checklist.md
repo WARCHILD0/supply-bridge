@@ -2,6 +2,7 @@
 
 ## Completed
 
+- [x] Add seamless stock-to-offer navigation, inventory match actions, and paired escrow test workspaces.
 - [x] Add simulated escrow funding and label-scan release to transfers.
 - [x] Make request counts actionable and add printable fulfilment details.
 - [x] Replace permanent getting-started card with a dismissible onboarding prompt.

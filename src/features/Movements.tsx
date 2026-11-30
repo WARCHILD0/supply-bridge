@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import Image from "next/image";
 import { useApp } from "../context";
 import {
   currency,
@@ -14,6 +15,7 @@ import type { SupplierOrder, Transfer } from "../types";
 export function Transfers({ print }: { print: (label: LabelData) => void }) {
   const { data, organizationId, run } = useApp();
   const [receipt, setReceipt] = useState<Transfer | null>(null);
+  const [payment, setPayment] = useState<Transfer | null>(null);
   const transfers = data.transfers.filter(
     (item) =>
       item.sender_id === organizationId || item.requester_id === organizationId,
@@ -23,6 +25,10 @@ export function Transfers({ print }: { print: (label: LabelData) => void }) {
     if (!receipt) return;
     const values = new FormData(event.currentTarget);
     if (await run(`/transfers/${receipt.id}/receive`, { actor_id: organizationId, label_code: String(values.get("label_code")).trim() })) setReceipt(null);
+  }
+  async function fundEscrow() {
+    if (!payment) return;
+    if (await run(`/transfers/${payment.id}/fund-escrow`, { actor_id: organizationId })) setPayment(null);
   }
   return (
     <>
@@ -75,7 +81,7 @@ export function Transfers({ print }: { print: (label: LabelData) => void }) {
                 >
                   Print routing label
                 </button>
-                {item.requester_id === organizationId && item.status === "offered" && escrow?.status === "awaiting_funding" && <button className="button dark small" onClick={() => run(`/transfers/${item.id}/fund-escrow`, { actor_id: organizationId })}>Fund simulated escrow · {currency(escrow.amount)}</button>}
+                {item.requester_id === organizationId && item.status === "offered" && escrow?.status === "awaiting_funding" && <button className="button dark small" onClick={() => setPayment(item)}>Pay into escrow · {currency(escrow.amount)}</button>}
                 {item.sender_id === organizationId &&
                   item.status === "offered" && escrow?.status === "funded" && (
                     <button
@@ -107,7 +113,8 @@ export function Transfers({ print }: { print: (label: LabelData) => void }) {
           <Empty>No transfers yet. Answer a request to create one.</Empty>
         )}
       </section>
-      {receipt && <div className="modal-backdrop"><div className="panel modal" role="dialog" aria-modal="true" aria-label="Scan Supply Bridge label"><h2>Scan the Supply Bridge label</h2><p>Enter the label code from the package. Confirming receipt reconciles inventory and releases the simulated escrow.</p><form className="fields" onSubmit={receiveTransfer}><Field label="Label code"><input name="label_code" required autoFocus placeholder={receipt.label_code} /></Field><div className="form-actions"><button type="button" className="button secondary" onClick={() => setReceipt(null)}>Cancel</button><button className="button dark">Confirm receipt &amp; release</button></div></form></div></div>}
+      {payment && <div className="modal-backdrop"><div className="panel modal payment-sheet" role="dialog" aria-modal="true" aria-label="Fund simulated escrow"><button className="dialog-close" onClick={() => setPayment(null)} aria-label="Close payment sheet">×</button><span className="section-label">SIMULATED PAYMENT</span><h2>Fund escrow</h2><p>Your funds stay protected until the receiving facility scans the Supply Bridge label and confirms delivery.</p><div className="saved-card"><div><span>VISA</span><b>•••• 4242</b></div><small>Supply Bridge test card · expires 12/30</small></div><div className="payment-total"><span>Transfer value</span><strong>{currency(data.escrows.find(escrow => escrow.transfer_id === payment.id)?.amount ?? payment.quantity * payment.unit_price)}</strong></div><div className="form-actions"><button className="button secondary" onClick={() => setPayment(null)}>Cancel</button><button className="button dark" onClick={fundEscrow}>Pay with saved card</button></div><small className="simulation-note">Simulation only — no card is charged and no financial data is stored.</small></div></div>}
+      {receipt && <div className="modal-backdrop"><div className="panel modal receipt-sheet" role="dialog" aria-modal="true" aria-label="Scan Supply Bridge label"><button className="dialog-close" onClick={() => setReceipt(null)} aria-label="Close receipt confirmation">×</button><span className="section-label">DELIVERY PROOF</span><h2>Scan the Supply Bridge label</h2><p>Review the delivery proof, enter the package label, and confirm receipt to release the simulated escrow.</p><Image className="receipt-photo" src="/proof/delivery-scan-preview.png" alt="Sealed medical supplies package ready for barcode scanning" width={1448} height={1080} priority /><form className="fields" onSubmit={receiveTransfer}><Field label="Label code"><input name="label_code" required autoFocus placeholder={receipt.label_code} /></Field><div className="form-actions"><button type="button" className="button secondary" onClick={() => setReceipt(null)}>Cancel</button><button className="button dark">Confirm receipt &amp; release</button></div></form></div></div>}
     </>
   );
 }

@@ -49,3 +49,5 @@ Authentication and organization authorization are enforced server-side. Password
 - Transfer value is recorded from the holder inventory line and printed on the movement label. Supply Bridge does not process payment; physical handoff confirmation is captured on a printable paper record.
 
 - Each newly offered transfer creates one escrow record. Funding and release occur in the same protected transaction flow as dispatch and receipt; receipt requires the printed label code and releases only funded escrow.
+
+- App context now carries a pending fulfilment request between Requests and Inventory. Inventory pre-fills the requested product and returns to the offer once stock is saved. Payment and receipt simulation remains state-only and is enforced server-side by escrow status and scanned label code.

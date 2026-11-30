@@ -82,3 +82,7 @@
 ## 2026-11-30 12:54
 
 - Added simulated escrow to transfers. A requester funds the recorded transfer amount, the holder may dispatch only after funding, and a matching Supply Bridge label scan on receipt releases the simulated escrow while reconciling inventory.
+
+## 2026-11-30 13:05
+
+- Added context-preserving fulfilment navigation: a holder without matching stock can add the required item with fields prefilled, then returns to the original offer. Inventory now highlights matching network needs and opens the offer directly. Added saved-card simulated escrow and delivery-proof receipt sheets, plus matched holder/requester test workspaces.
