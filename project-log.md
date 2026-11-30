@@ -134,3 +134,7 @@
 ## 2026-11-30 14:06
 
 - Removed the redundant How it works links from the public header and footer because the workflow is already presented directly on the landing page.
+
+## 2026-11-30 14:07
+
+- Added a searchable Lagos facility quick-select to workspace creation. Selecting a recognized facility fills its organization name, city, and address; unlisted organizations can still be entered manually.

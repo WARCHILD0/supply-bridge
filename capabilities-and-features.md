@@ -83,3 +83,5 @@
 - Professional public information layer — implemented: compact brand stories, About, FAQ, Contact, Terms, Privacy, support hours, email channels, legal disclaimers, and shared public navigation/footer links are available across the site.
 
 - Public FAQ — refined: the FAQ now contains five focused questions covering participants, matching, accepted offers, payment release, and package confirmation.
+
+- 2026-11-30 - Lagos facility onboarding — implemented. New facilities can search a practical Lagos quick-select list or enter an unlisted organization manually; selecting a listed entry pre-fills address information.

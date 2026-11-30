@@ -2,6 +2,7 @@
 
 ## Completed
 
+- [x] Add a searchable Lagos facility directory with address autofill to sign-up.
 - [x] Remove the redundant How it works navigation links.
 - [x] Remove the two requested FAQ entries from the public site.
 - [x] Add compact landing imagery, professional public navigation, FAQ, legal pages, contact details, and working hours.
