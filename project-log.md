@@ -126,3 +126,7 @@
 ## 2026-11-30 14:04
 
 - Compacted landing-page photography, introduced shared public navigation and footer components, added an on-page FAQ, and launched About, FAQ, Contact, Terms, and Privacy routes.
+
+## 2026-11-30 14:05
+
+- Removed the supplier-fallback and prototype-readiness entries from the public FAQ to keep the section focused on the core matching, escrow, and receipt workflow.

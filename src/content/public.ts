@@ -19,12 +19,4 @@ export const publicFaqs = [
     question: "How does package confirmation work?",
     answer: "Each package label identifies the product, quantity, batch, sending facility, receiving facility and transfer. The receiving team scans or enters the label code to confirm receipt and close the recorded handoff.",
   },
-  {
-    question: "What if the network cannot cover the full request?",
-    answer: "Supply Bridge can surface supplier fallback options for the remaining quantity so the facility can continue sourcing without losing the original request context.",
-  },
-  {
-    question: "Is this prototype ready for live clinical use?",
-    answer: "No. Live operation requires facility and supplier verification, regulatory review, production payment infrastructure, provenance controls, secure logistics and operational monitoring.",
-  },
 ];
