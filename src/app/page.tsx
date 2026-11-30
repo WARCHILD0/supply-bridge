@@ -27,7 +27,15 @@ export default function LandingPage() {
         </div>
       </section>
       <section className="landing-band"><p>Built for the people who keep care moving.</p><div><span>HOSPITALS</span><span>PHARMACIES</span><span>MEDICAL SUPPLIERS</span></div></section>
-      <section className="landing-feature"><div><span className="section-label">THE WORKFLOW</span><h2>Know what is available.<br/><em>Act before it is wasted.</em></h2></div><p>Inventory, requests, transfers and supplier orders live in one workspace. Your team sees what it owns, what others need, and where every order stands.</p></section>
+      <section className="landing-feature" aria-labelledby="workflow-title">
+        <div><span className="section-label">ONE CONNECTED WORKFLOW</span><h2 id="workflow-title">Know what is available.<br/><em>Act before it is wasted.</em></h2></div>
+        <p>Inventory, requests, transfers and supplier orders live in one workspace. Your team sees what it owns, what others need, and where every movement stands.</p>
+        <ol className="workflow-rail">
+          <li><span>01</span><div><strong>Share or request</strong><p>List usable stock or tell the network exactly what your facility needs.</p></div></li>
+          <li><span>02</span><div><strong>Match and dispatch</strong><p>Review eligible nearby stock, agree the quantity and prepare the handoff.</p></div></li>
+          <li><span>03</span><div><strong>Scan and confirm</strong><p>Verify the package label on arrival and close the recorded transfer.</p></div></li>
+        </ol>
+      </section>
       <section className="brand-stories" aria-label="How Supply Bridge helps">
         <article className="brand-story">
           <div className="brand-story-copy">
@@ -42,7 +50,6 @@ export default function LandingPage() {
           </div>
           <div className="brand-story-media">
             <Image src="/brand-stories/lagos-dispatch-team.png" alt="Healthcare logistics team preparing sealed supplies for dispatch" fill sizes="(max-width: 950px) 100vw, 52vw" />
-            <span className="brand-story-badge">Excess at one facility can become continuity of care at another.</span>
           </div>
         </article>
         <article className="brand-story">
@@ -58,7 +65,22 @@ export default function LandingPage() {
           </div>
           <div className="brand-story-media">
             <Image src="/brand-stories/lagos-clinic-receipt.png" alt="Clinic staff receiving a sealed medical supply delivery" fill sizes="(max-width: 950px) 100vw, 52vw" />
-            <span className="brand-story-badge">From urgent request to confirmed receipt, every step stays connected.</span>
+          </div>
+        </article>
+        <article className="brand-story brand-story-scan">
+          <div className="brand-story-copy">
+            <span className="section-label">SCAN. CONFIRM. COMPLETE.</span>
+            <h2>One label <em>closes the loop.</em></h2>
+            <p>Every dispatched package carries a Supply Bridge label with the medicine, quantity, batch, sending facility, receiving facility and transfer reference.</p>
+            <p>On arrival, the receiving team scans the QR code or barcode to verify the package, confirm receipt and complete the recorded handoff.</p>
+            <div className="scan-sequence" aria-label="Package confirmation sequence">
+              <span><b>01</b> Check the medicine and batch</span>
+              <span><b>02</b> Scan the package label</span>
+              <span><b>03</b> Confirm receipt and complete</span>
+            </div>
+          </div>
+          <div className="brand-story-media">
+            <Image src="/proof/delivery-scan-preview-branded.png" alt="Supply Bridge shipment label for Paracetamol 500 mg with QR code and barcode beside a countertop scanner" fill sizes="(max-width: 950px) 100vw, 52vw" />
           </div>
         </article>
       </section>

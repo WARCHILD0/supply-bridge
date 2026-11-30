@@ -114,3 +114,7 @@
 ## 2026-11-30 13:48
 
 - Separated request creation from network fulfilment navigation. Open network needs, dashboard request views, and the portal hero now open a fulfilment-only network view; request intake appears only after an explicit create-request action.
+
+## 2026-11-30 13:51
+
+- Reorganized the landing page into a clear share, match, and scan workflow; added the branded package-label photograph as the final proof point with responsive explanatory content.

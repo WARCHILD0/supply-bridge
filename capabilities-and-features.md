@@ -75,3 +75,5 @@
 - Branded scan-to-confirm delivery proof — implemented: receipt confirmation now illustrates the medicine, quantity, batch, sender, receiver, transfer reference, QR code, barcode, and scanner interaction.
 
 - 2026-11-30 - Intent-aware request navigation — implemented. Network-need actions open a fulfilment-only list; create-request actions open the request intake form.
+
+- Public scan-to-confirm story — implemented: the landing page now explains how package labels carry product and transfer details and how receiving teams scan them to verify delivery and complete the handoff.
