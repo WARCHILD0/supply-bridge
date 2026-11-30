@@ -130,3 +130,7 @@
 ## 2026-11-30 14:05
 
 - Removed the supplier-fallback and prototype-readiness entries from the public FAQ to keep the section focused on the core matching, escrow, and receipt workflow.
+
+## 2026-11-30 14:06
+
+- Removed the redundant How it works links from the public header and footer because the workflow is already presented directly on the landing page.

@@ -6,7 +6,6 @@ export function PublicHeader() {
   return <header className="public-header">
     <BrandLogo />
     <nav className="public-primary-nav" aria-label="Main navigation">
-      <Link href="/#how-it-works">How it works</Link>
       <Link href="/about">About</Link>
       <Link href="/faq">FAQ</Link>
     </nav>
@@ -24,7 +23,7 @@ export function PublicFooter() {
         <BrandLogo />
         <p>A connected supply network helping care facilities move essential stock where it is needed.</p>
       </div>
-      <div className="footer-column"><strong>Explore</strong><Link href="/#how-it-works">How it works</Link><Link href="/about">About</Link><Link href="/faq">FAQ</Link></div>
+      <div className="footer-column"><strong>Explore</strong><Link href="/about">About</Link><Link href="/faq">FAQ</Link></div>
       <div className="footer-column"><strong>Legal</strong><Link href="/terms">Terms &amp; conditions</Link><Link href="/privacy">Privacy policy</Link><Link href="/contact">Contact</Link></div>
       <div className="footer-column footer-contact"><strong>Support</strong><span>Lagos, Nigeria</span><a href="mailto:hello@supplybridge.care">hello@supplybridge.care</a><span>Monday–Friday</span><span>08:00–18:00 WAT</span></div>
     </div>
